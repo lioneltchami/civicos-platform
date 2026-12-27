@@ -1,0 +1,13 @@
+diff --git a/test/openAPI/features/support/helpers/helpers.js b/test/openAPI/features/support/helpers/helpers.js
+index 0832f94..d800b2a 100644
+--- a/test/openAPI/features/support/helpers/helpers.js
++++ b/test/openAPI/features/support/helpers/helpers.js
+@@ -5,7 +5,7 @@ const jsonToBase64 = jsonObj => {
+ 
+ module.exports = {
+   jsonToBase64,
+-  localhost: 'http://localhost:3333/',
++  localhost: 'https://govstack-api.civicosbb.ca/',
+   defaultResponseTime: 15000,
+   callbackEmailEndpoint: 'callback/email',
+   sendSingleEmailEndpoint: 'send/email/single',

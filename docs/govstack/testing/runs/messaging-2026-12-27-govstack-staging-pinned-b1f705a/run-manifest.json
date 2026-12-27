@@ -1,0 +1,51 @@
+{
+  "building_block": "Messaging",
+  "official_repository": "GovStackWorkingGroup/bb-messaging",
+  "official_revision": "b1f705a06c227f3757725b26e565ad6b791560f3",
+  "official_suite": "test/openAPI (Cucumber)",
+  "civicos_revision": "7ef93692b984788df739861079601403377ecfc5",
+  "civicos_revision_note": "main after PR #7 (GovStack Messaging BB)",
+  "execution_scope": "public non-production staging endpoint",
+  "endpoint": "https://govstack-api.civicosbb.ca/",
+  "staging_stack": {
+    "compose_project": "civicosgs",
+    "path": "/opt/civicosbb-govstack",
+    "localhost_bind": "127.0.0.1:28180",
+    "tunnel_id": "59dde9ed-7667-48e1-ad6e-fa8a07a12caf",
+    "systemd_unit": "cloudflared-civicosgs",
+    "images": ["civicosgs-app:7ef9369", "civicosgs-nginx:7ef9369"],
+    "email_backend": "django.core.mail.backends.dummy.EmailBackend",
+    "govstack_require_messaging_auth": false,
+    "govstack_test_target": "local",
+    "celery": "messaging-worker service (celery -A config.celery worker -Q default,celery), CELERY_TASK_ALWAYS_EAGER=False"
+  },
+  "staging_adaptor": "nginx rewrites ^/(send|status|callback)(/|$) to /api/v1/messaging/... with 'last', /healthcheck to /health/, enables underscores_in_headers and copies api_key to Api-Key / X-Api-Key on /api/, mirroring examples/civicos-messaging/Caddyfile. /api/ uses a roomier staging rate-limit zone (1200r/m, burst 300) because the suite bursts from one client IP.",
+  "suite_modification": "Only the base URL in test/openAPI/features/support/helpers/helpers.js: 'http://localhost:3333/' -> 'https://govstack-api.civicosbb.ca/' (see official-suite-base-url.diff).",
+  "command": "npx cucumber-js --format json:official-suite.result.json --format summary (in bb-messaging/test/openAPI)",
+  "run_started": "2026-12-27T18:57:03Z (12:57 America/Resolute, UTC-6)",
+  "run_finished": "2026-12-27T18:57:16Z (12:57 America/Resolute, UTC-6)",
+  "result": "passed",
+  "feature_summary": "4 passed, 0 failed",
+  "scenario_summary": "33 passed, 0 failed",
+  "step_summary": "243 passed, 0 failed",
+  "harness_exit_code": 0,
+  "first_attempt": {
+    "run_started": "2026-12-27T18:55:43Z",
+    "result": "failed",
+    "scenario_summary": "6 passed, 27 failed",
+    "step_summary": "87 passed, 27 failed, 129 skipped",
+    "cause": "Staging nginx limit_req zone api (30r/m, burst 10) answered HTTP 503 to the suite's burst from one client IP. Fixed by moving /api/ to the roomier govstack_harness zone on staging; no application change."
+  },
+  "consent_regression": {
+    "official_repository": "GovStackWorkingGroup/bb-consent",
+    "official_revision": "7af4b62a1c0b0d7073d42b37c71b0f08bea63dda",
+    "endpoint": "https://govstack-api.civicosbb.ca",
+    "runs": [
+      "2026-12-27T18:55Z after the Messaging deploy: 2 features, 4 scenarios, 16 steps passed, exit 0",
+      "2026-12-27T18:57Z after the rate-limit change and the passing Messaging run: 2 features, 4 scenarios, 16 steps passed, exit 0"
+    ],
+    "evidence": ["consent-rerun.result.json", "consent-rerun.stdout.log"]
+  },
+  "production": "Not touched. Production stack civicosapi (/opt/civicosbb-api) was not modified or restarted.",
+  "interpretation": "Pinned official suite passed against the public non-production staging URL. Not a testing-site submission, official API Compliance result, or certification claim."
+}

@@ -1,0 +1,15 @@
+# Official suite: GovStackWorkingGroup/bb-messaging @ b1f705a06c227f3757725b26e565ad6b791560f3
+# Working copy cloned from the pinned checkout; the only change is the one-line
+# base URL edit recorded in official-suite-base-url.diff.
+git clone /workspace/govstack-official/bb-messaging bb-messaging-public
+cd bb-messaging-public && git checkout b1f705a06c227f3757725b26e565ad6b791560f3
+cd test/openAPI
+npm install --no-audit --no-fund
+# edit features/support/helpers/helpers.js:
+#   -  localhost: 'http://localhost:3333/',
+#   +  localhost: 'https://govstack-api.civicosbb.ca/',
+npx cucumber-js --format json:official-suite.result.json --format summary
+
+# Consent regression re-run (official bb-consent @ 7af4b62, unmodified), on the staging host:
+cd /opt/civicosbb-govstack/harness/test/gherkin
+CONSENTBB_API_HOST=govstack-api.civicosbb.ca CONSENTBB_API_PATH= bash ./test_entrypoint.sh
