@@ -2,20 +2,24 @@
 Gunicorn configuration for civicos production deployment.
 
 Worker tuning:
-- WEB_CONCURRENCY env var overrides automatic worker count
+- GUNICORN_WORKERS env var sets the worker count (default 6). WEB_CONCURRENCY is still honoured as a fallback. The old default of cpu_count() * 2 + 1 spawned 33 workers (~4 GB) on the 16-CPU shared production host.
 - gthread worker handles I/O-bound work (S3, SMTP, GC Notify API)
 - threads=2 provides concurrency without asyncio overhead
 - timeout=120s accommodates file uploads and slow external APIs
 """
 
-import multiprocessing
 import os
 
 # ---- Binding ----
 bind = os.environ.get("GUNICORN_BIND", "0.0.0.0:8000")
 
 # ---- Workers ----
-workers = int(os.environ.get("WEB_CONCURRENCY", multiprocessing.cpu_count() * 2 + 1))
+DEFAULT_WORKERS = 6
+workers = int(
+    os.environ.get("GUNICORN_WORKERS")
+    or os.environ.get("WEB_CONCURRENCY")
+    or DEFAULT_WORKERS
+)
 worker_class = "gthread"
 threads = int(os.environ.get("GUNICORN_THREADS", "2"))
 
