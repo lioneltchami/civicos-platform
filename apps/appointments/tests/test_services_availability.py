@@ -83,6 +83,37 @@ def _next_weekday(iso_weekday: int) -> date:
 # tests never pass a date that the lead-time filter would drop entirely.
 _NEXT_MON = _next_weekday(1)  # isoweekday 1 = Monday
 _NEXT_TUE = _next_weekday(2)  # isoweekday 2 = Tuesday
+_NEXT_WED = _next_weekday(3)  # isoweekday 3 = Wednesday
+_NEXT_SUN_AFTER_MON = _NEXT_MON + timedelta(days=6)
+
+
+def _next_monday_with_dst(*, in_dst: bool, tz: ZoneInfo = TORONTO) -> date:
+    """Return a future Monday whose local noon is in DST or standard time."""
+    candidate = _NEXT_MON
+    for _ in range(60):
+        noon = datetime(candidate.year, candidate.month, candidate.day, 12, 0, tzinfo=tz)
+        if bool(noon.dst()) is in_dst:
+            return candidate
+        candidate += timedelta(days=7)
+    raise AssertionError(f"No upcoming Monday found for in_dst={in_dst} in {tz}")
+
+
+def _next_toronto_dst_fallback_mondays() -> tuple[date, date]:
+    """
+    Mondays immediately before and after the next America/Toronto fall-back.
+
+    DST ends on the first Sunday in November: the preceding Monday is still
+    EDT (UTC-4) and the following Monday is EST (UTC-5).
+    """
+    today = date.today()
+    for year in (today.year, today.year + 1, today.year + 2):
+        nov1 = date(year, 11, 1)
+        fallback_sunday = nov1 + timedelta(days=(6 - nov1.weekday()) % 7)
+        monday_before = fallback_sunday - timedelta(days=6)
+        monday_after = fallback_sunday + timedelta(days=1)
+        if monday_before > today:
+            return monday_before, monday_after
+    raise AssertionError("Could not find a future Toronto DST fall-back week")
 
 
 # ---------------------------------------------------------------------------
@@ -465,11 +496,10 @@ class SlotGenerationTests(TestCase):
         staff = make_staff(self.location, suffix="-empty")
         appt_type = make_appt_type(self.service_type, "gen-empty")
         appt_type.staff_members.add(staff)
-        # Monday 2026-07-06
         result = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 7, 6),
-            date_to=date(2026, 7, 6),
+            date_from=_NEXT_MON,
+            date_to=_NEXT_MON,
             staff=staff,
         )
         self.assertEqual(result, [])
@@ -606,11 +636,10 @@ class SlotGenerationTests(TestCase):
         # Template only for Tuesday (2)
         make_template(staff, day_of_week=2, start_time=time(9, 0), end_time=time(17, 0))
 
-        # Query for Wednesday 2026-07-08 (isoweekday=3)
         result = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 7, 8),
-            date_to=date(2026, 7, 8),
+            date_from=_NEXT_WED,
+            date_to=_NEXT_WED,
             staff=staff,
         )
         self.assertEqual(result, [])
@@ -638,11 +667,10 @@ class SlotGenerationTests(TestCase):
         # Monday (1) template: 9:00–13:00 → 4 hourly slots  # noqa: RUF003
         make_template(staff, day_of_week=1, start_time=time(9, 0), end_time=time(13, 0))
 
-        # Week of Mon Jul 6 2026 – Sun Jul 12 2026  # noqa: RUF003
         result = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 7, 6),
-            date_to=date(2026, 7, 12),
+            date_from=_NEXT_MON,
+            date_to=_NEXT_SUN_AFTER_MON,
             staff=staff,
         )
         # All slots must be on Monday
@@ -661,18 +689,17 @@ class SlotGenerationTests(TestCase):
         appt_type = make_appt_type(self.service_type, slug="gen-expired", scheduling_policy=policy)
         staff = make_staff(self.location, suffix="-exp")
         appt_type.staff_members.add(staff)
-        # Template valid only until 2026-06-30; query is 2026-07-07
         make_template(
             staff,
             day_of_week=2,
             start_time=time(9, 0),
             end_time=time(17, 0),
-            valid_until=date(2026, 6, 30),
+            valid_until=_NEXT_TUE - timedelta(days=1),
         )
         result = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 7, 7),
-            date_to=date(2026, 7, 7),
+            date_from=_NEXT_TUE,
+            date_to=_NEXT_TUE,
             staff=staff,
         )
         self.assertEqual(result, [])
@@ -832,8 +859,8 @@ class SlotGenerationTests(TestCase):
 
         result = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 7, 7),
-            date_to=date(2026, 7, 7),
+            date_from=_NEXT_TUE,
+            date_to=_NEXT_TUE,
         )
         self.assertEqual(result, [])
 
@@ -1256,8 +1283,8 @@ class FrequencyControlTests(TestCase):
         ):
             result = self.svc.get_available_slots(
                 appointment_type=appt_type,
-                date_from=date(2026, 7, 6),
-                date_to=date(2026, 7, 6),
+                date_from=_NEXT_MON,
+                date_to=_NEXT_MON,
                 staff=staff,
                 citizen=citizen,
             )
@@ -1293,8 +1320,8 @@ class FrequencyControlTests(TestCase):
         ) as mock_check:
             self.svc.get_available_slots(
                 appointment_type=appt_type,
-                date_from=date(2026, 7, 6),
-                date_to=date(2026, 7, 6),
+                date_from=_NEXT_MON,
+                date_to=_NEXT_MON,
                 staff=staff,
                 citizen=citizen,
             )
@@ -1311,8 +1338,8 @@ class DSTHandlingTests(TestCase):
     Verifies correct UTC conversion across DST boundaries for Canadian timezones.
 
     Eastern Time (America/Toronto):
-      - EDT (summer, UTC-4): in effect July 7 2026
-      - EST (winter, UTC-5): in effect November 10 2026
+      - EDT (summer, UTC-4)
+      - EST (winter, UTC-5)
 
     The slot generation algorithm must produce correct UTC times based on
     the IANA timezone of the staff's location. We verify that 9:00 local
@@ -1347,11 +1374,11 @@ class DSTHandlingTests(TestCase):
         # Monday (1) template
         make_template(staff, day_of_week=1, start_time=time(9, 0), end_time=time(10, 0))
 
-        # Monday 2027-07-05 — pinned future summer Monday (EDT=UTC-4; 09:00→13:00 UTC)
+        summer_monday = _next_monday_with_dst(in_dst=True)
         result = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2027, 7, 5),
-            date_to=date(2027, 7, 5),
+            date_from=summer_monday,
+            date_to=summer_monday,
             staff=staff,
         )
         self.assertEqual(len(result), 1)
@@ -1374,11 +1401,11 @@ class DSTHandlingTests(TestCase):
         # Monday (1) template
         make_template(staff, day_of_week=1, start_time=time(9, 0), end_time=time(10, 0))
 
-        # Monday 2026-11-09 (winter EST)
+        winter_monday = _next_monday_with_dst(in_dst=False)
         result = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 11, 9),
-            date_to=date(2026, 11, 9),
+            date_from=winter_monday,
+            date_to=winter_monday,
             staff=staff,
         )
         self.assertEqual(len(result), 1)
@@ -1387,9 +1414,9 @@ class DSTHandlingTests(TestCase):
 
     def test_dst_transition_week_both_dates_correct(self):
         """
-        Clocks fall back from EDT to EST on Nov 1 2026 at 02:00 local.
-        Monday Oct 26 2026 (EDT) → 09:00 = 13:00 UTC
-        Monday Nov 2 2026  (EST) → 09:00 = 14:00 UTC
+        Clocks fall back from EDT to EST on the first Sunday in November.
+        The Monday before that Sunday is still EDT → 09:00 = 13:00 UTC.
+        The Monday after that Sunday is EST → 09:00 = 14:00 UTC.
         """
         location = make_location(self.org, "dst-toronto-transition", tz="America/Toronto")
         appt_type = make_appt_type(
@@ -1403,16 +1430,17 @@ class DSTHandlingTests(TestCase):
         # Monday (1) template
         make_template(staff, day_of_week=1, start_time=time(9, 0), end_time=time(10, 0))
 
+        monday_edt, monday_est = _next_toronto_dst_fallback_mondays()
         result_edt = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 10, 26),
-            date_to=date(2026, 10, 26),
+            date_from=monday_edt,
+            date_to=monday_edt,
             staff=staff,
         )
         result_est = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 11, 2),
-            date_to=date(2026, 11, 2),
+            date_from=monday_est,
+            date_to=monday_est,
             staff=staff,
         )
         self.assertEqual(len(result_edt), 1)
@@ -1463,11 +1491,10 @@ class MultiTimezoneTests(TestCase):
         appt_type.staff_members.add(staff)
         make_template(staff, day_of_week=2, start_time=time(9, 0), end_time=time(10, 0))
 
-        # 2027-07-06 = Tuesday in July (BC permanent UTC-7 / PDT; 09:00→16:00 UTC)
         result = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2027, 7, 6),
-            date_to=date(2027, 7, 6),
+            date_from=_NEXT_TUE,
+            date_to=_NEXT_TUE,
             staff=staff,
         )
         self.assertEqual(len(result), 1)
@@ -1494,8 +1521,8 @@ class MultiTimezoneTests(TestCase):
 
         result = self.svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 11, 16),
-            date_to=date(2026, 11, 16),
+            date_from=_NEXT_MON,
+            date_to=_NEXT_MON,
             staff=staff,
         )
         self.assertEqual(len(result), 1)
@@ -1638,8 +1665,8 @@ class GenerateSlotsForRangeTests(TestCase):
         generate_slots_for_range(
             appointment_type=appt_type,
             staff=staff,
-            date_from=date(2026, 7, 6),
-            date_to=date(2026, 7, 6),
+            date_from=_NEXT_MON,
+            date_to=_NEXT_MON,
         )
         slots = Slot.objects.filter(staff=staff, appointment_type=appt_type)
         for slot in slots:
@@ -1661,8 +1688,8 @@ class GenerateSlotsForRangeTests(TestCase):
         generate_slots_for_range(
             appointment_type=appt_type,
             staff=staff,
-            date_from=date(2026, 7, 6),
-            date_to=date(2026, 7, 6),
+            date_from=_NEXT_MON,
+            date_to=_NEXT_MON,
         )
         for slot in Slot.objects.filter(staff=staff, appointment_type=appt_type):
             self.assertEqual(slot.capacity, 3)
@@ -1678,8 +1705,8 @@ class GenerateSlotsForRangeTests(TestCase):
         count = generate_slots_for_range(
             appointment_type=appt_type,
             staff=staff,
-            date_from=date(2026, 7, 6),
-            date_to=date(2026, 7, 12),
+            date_from=_NEXT_MON,
+            date_to=_NEXT_SUN_AFTER_MON,
         )
         self.assertEqual(count, 0)
 
@@ -1708,12 +1735,13 @@ class GenerateSlotsForRangeTests(TestCase):
         staff.save()
         appt_type.staff_members.add(staff)
 
-        # Monday 2026-07-06 template: 9:00–11:00 would produce 4 slots normally  # noqa: RUF003
         make_template(staff, day_of_week=1, start_time=time(9, 0), end_time=time(11, 0))
 
         # Pre-create a slot with spaces_used=1 for that Monday to reach the cap
         tz_toronto = ZoneInfo("America/Toronto")
-        nine_am_local = datetime(2026, 7, 6, 9, 0, tzinfo=tz_toronto)
+        nine_am_local = datetime(
+            _NEXT_MON.year, _NEXT_MON.month, _NEXT_MON.day, 9, 0, tzinfo=tz_toronto
+        )
         nine_am_utc = nine_am_local.astimezone(UTC)
         make_slot(
             appt_type,
@@ -1728,8 +1756,8 @@ class GenerateSlotsForRangeTests(TestCase):
         svc = SlotAvailabilityService()
         result = svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 7, 6),
-            date_to=date(2026, 7, 6),
+            date_from=_NEXT_MON,
+            date_to=_NEXT_MON,
             staff=staff,
         )
         self.assertEqual(
@@ -1759,23 +1787,20 @@ class GenerateSlotsForRangeTests(TestCase):
         staff = make_staff(self.location, suffix="-fvf")
         appt_type.staff_members.add(staff)
 
-        # Monday template valid from tomorrow — must not apply today
-        tomorrow = date(2026, 7, 7)  # Tuesday; query will be for Monday
-        # valid_from is set to tomorrow (2026-07-07); query is for Monday 2026-07-06
         AvailabilityTemplate.objects.create(
             staff=staff,
             day_of_week=1,  # Monday
             start_time=time(9, 0),
             end_time=time(17, 0),
-            valid_from=tomorrow,  # future — not yet active on 2026-07-06
+            valid_from=_NEXT_MON + timedelta(days=1),
             valid_until=None,
         )
 
         svc = SlotAvailabilityService()
         result = svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 7, 6),
-            date_to=date(2026, 7, 6),
+            date_from=_NEXT_MON,
+            date_to=_NEXT_MON,
             staff=staff,
         )
         self.assertEqual(
@@ -2346,8 +2371,8 @@ class PIPEDAInvariantTests(TestCase):
         svc = SlotAvailabilityService()
         result = svc.get_available_slots(
             appointment_type=appt_type,
-            date_from=date(2026, 7, 6),
-            date_to=date(2026, 7, 6),
+            date_from=_NEXT_MON,
+            date_to=_NEXT_MON,
             staff=self.staff,
         )
         for slot_dict in result:

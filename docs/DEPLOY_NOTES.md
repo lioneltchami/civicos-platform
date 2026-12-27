@@ -266,7 +266,7 @@ PostgreSQL and Redis ports are **not** exposed to the host in production. All in
 
 ### Celery queues in production
 
-The default `docker-compose.prod.yml` runs a single `worker` service consuming all queues. For higher throughput, split into dedicated workers:
+The default `docker-compose.prod.yml` runs a single `worker` service consuming every routed queue: `default`, `payments`, `reports`, `volunteers`, `documents`, `appointments`, `webhooks`, and `receipts`. For higher throughput, split into dedicated workers, keeping the union of `-Q` lists equal to that full set:
 
 ```bash
 # Webhook worker — latency-sensitive
@@ -277,6 +277,9 @@ celery -A config.celery worker -Q receipts --concurrency=2 --loglevel=info
 
 # Reports worker — nightly snapshots
 celery -A config.celery worker -Q reports --concurrency=2 --loglevel=info
+
+# Remaining application queues
+celery -A config.celery worker -Q payments,appointments,volunteers,documents --concurrency=2 --loglevel=info
 ```
 
 ---

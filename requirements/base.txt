@@ -2,7 +2,7 @@
 # Regenerate with: python -m piptools compile requirements/base.in -o requirements/base.txt
 
 # Core framework
-Django==5.2.17
+Django==5.2.20
 wagtail==7.4.3
 
 # Database
@@ -29,7 +29,7 @@ django-ipware==7.0.1
 
 # File storage
 django-storages[s3]==1.14.4
-Pillow==12.3.0
+Pillow==13.0.0
 boto3==1.35.68
 
 # Documents BB — upload security pipeline (Layers 4/5/5b/8 in apps/documents/services/upload.py)
@@ -52,7 +52,7 @@ vine==5.1.0
 
 # Static files
 whitenoise[brotli]==6.8.2
-brotli==1.2.0
+brotli==1.2.1
 
 # Export
 openpyxl==3.1.5
@@ -62,7 +62,7 @@ et-xmlfile==2.0.0
 stripe>=15.0.0,<16  # M9: pinned to installed major (15.x); Stripe has breaking changes across majors
 
 # PDF generation — CRA donation receipts
-weasyprint>=60.0,<70  # M10: upper bound added; installed is 69.x; WeasyPrint has breaking API changes across majors
+weasyprint>=70.0,<71  # M10: 70.0 is the current patched major; WeasyPrint has breaking API changes across majors
 
 # REST API
 djangorestframework>=3.15,<4.0
@@ -75,7 +75,7 @@ text-unidecode==1.3
 
 # Indirect dependencies (pinned for reproducibility)
 asgiref==3.8.1
-sqlparse==0.6.0
+sqlparse==0.6.1
 cryptography==50.0.0
 cffi==2.0.0
 pycparser==2.22

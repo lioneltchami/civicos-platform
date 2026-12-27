@@ -24,6 +24,7 @@ from django.utils.dateparse import parse_datetime
 
 from apps.appointments.models import Booking, BookingAuditLog, GovStackBBCredential, Organization
 from apps.appointments.services.govstack_event import event_create
+from apps.appointments.tests.future_dates import future_datetime, future_iso, future_slot
 from apps.payments.govstack_models import GovStackRegisteredBB
 
 # ---------------------------------------------------------------------------
@@ -79,7 +80,7 @@ def _create_event_slot(host_entity_id="", **kwargs):
     slots = event_create(
         name=kwargs.get("name", "Test Event"),
         host_entity_id=host_entity_id,
-        slots=[kwargs.get("slot", {"from": "2027-05-01T09:00:00Z", "to": "2027-05-01T10:00:00Z"})],
+        slots=[kwargs.get("slot", future_slot(days=80))],
         venue=venue,
     )
     return slots[0]
@@ -186,7 +187,7 @@ class LogNewTests(LogBaseTestCase):
                 "logger_role": "admin",
                 "logger_id": "1",
                 "log_category": "attendance",
-                "datetime": "2026-07-25T09:00:00Z",
+                "datetime": future_iso(days=20),
                 "log_data": f"event_id:{slot.pk},subscriber_id:{citizen.pk},token:a2s3x2fer,status:attended",  # noqa: E501
             }
         }
@@ -534,13 +535,13 @@ class LogListDetailsTests(LogBaseTestCase):
         requirement (see AlertScheduleListDetailsTests.test_as28's identical
         precedent).
         """
-        in_range, _ = self._create_log_entry_at(parse_datetime("2027-05-15T00:00:00Z"))
+        in_range, _ = self._create_log_entry_at(future_datetime(days=80))
         out_of_range, _ = self._create_log_entry_at(parse_datetime("2020-01-01T00:00:00Z"))
         resp = self._get(
             {
                 "log_filter": {
-                    "from": "2027-01-01T00:00:00Z",
-                    "to": "2027-12-31T00:00:00Z",
+                    "from": future_iso(days=60, hour=0),
+                    "to": future_iso(days=120, hour=0),
                 }
             }
         )
