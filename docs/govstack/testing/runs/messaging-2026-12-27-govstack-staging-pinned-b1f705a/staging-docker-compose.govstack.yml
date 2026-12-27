@@ -1,0 +1,131 @@
+# CivicOS GovStack staging stack (non-production) — compose project: civicosgs
+# Separate from production (civicosapi). No ClamAV, no Celery beat.
+# messaging-worker delivers accepted GovStack Messaging dispatches (dummy email backend).
+# Usage:
+#   docker compose --project-name civicosgs --env-file /opt/civicosbb-govstack/.env.staging \
+#     -f /opt/civicosbb-govstack/docker-compose.govstack.yml up -d
+name: civicosgs
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [gs_net]
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "2" }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD} --maxmemory 128mb --maxmemory-policy allkeys-lru
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [gs_net]
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "2" }
+
+  migrate:
+    build:
+      context: ./src
+      target: production
+    image: civicosgs-app:7ef9369
+    restart: "no"
+    command: sh -c "python manage.py migrate --noinput && python manage.py seed_govstack_consent_candidate && python manage.py seed_govstack_messaging_candidate"
+    env_file: .env.staging
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [gs_net]
+
+  web:
+    image: civicosgs-app:7ef9369
+    build:
+      context: ./src
+      target: production
+    restart: unless-stopped
+    command: gunicorn --config gunicorn.conf.py config.wsgi:application
+    env_file: .env.staging
+    volumes:
+      - static_data:/app/staticfiles
+      - media_data:/app/media
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks: [gs_net]
+    mem_limit: 1g
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  messaging-worker:
+    image: civicosgs-app:7ef9369
+    restart: unless-stopped
+    command: celery -A config.celery worker -Q default,celery --loglevel=info --concurrency=2
+    env_file: .env.staging
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [gs_net]
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "2" }
+
+  nginx:
+    build:
+      context: ./nginx
+    image: civicosgs-nginx:7ef9369
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:28180:80"
+    volumes:
+      - static_data:/app/staticfiles:ro
+      - media_data:/app/media:ro
+    depends_on:
+      web:
+        condition: service_healthy
+    networks: [gs_net]
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "2" }
+
+volumes:
+  postgres_data:
+  redis_data:
+  static_data:
+  media_data:
+
+networks:
+  gs_net:
+    driver: bridge
