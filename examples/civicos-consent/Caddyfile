@@ -1,4 +1,4 @@
-https://host.docker.internal:8888 {
+https://host.docker.internal:8888, https://localhost:8888 {
     # The pinned official Consent suite constructs an HTTPS base URL and disables
     # certificate verification for example deployments. Caddy's local issuer
     # therefore provides a local-only self-signed endpoint for the suite.

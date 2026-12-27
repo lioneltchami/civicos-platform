@@ -2,7 +2,7 @@
 
 ## Current state
 
-> **NOT SUBMITTED.** No official testing-site form was opened, completed, uploaded, or posted. No Jira ticket, endpoint receipt, submission date, portal account, or compliance result exists.
+> **PUBLIC LISTING OBSERVED, ASSESSMENT INCOMPLETE.** The public compliance list shows a CivicOS / Consent / `23Q4.1` row submitted `2026-07-16T05:38:58.976Z` with requirement and API compliance still unset (`-1`). This repository change did not open, complete, or upload a testing-site form.
 
 | Required official dimension | Current evidence state | Portal action status |
 |---|---|---|
@@ -18,7 +18,7 @@ An authorised human must first freeze a release identity, complete an approved s
 
 | Candidate | Portal endpoint | Submitted at | Receipt/Jira | Result | Status |
 |---|---|---|---|---|---|
-| Consent | — | — | — | — | NOT SUBMITTED |
+| Consent | `https://api.testing.govstack.global/compliance/list` | 2026-07-16T05:38:58.976Z | listing `_id` `6a58648c8604578022993b4b` | requirement/API compliance `-1` | LISTED, ASSESSMENT INCOMPLETE |
 | Payments | — | — | — | — | NOT SUBMITTED |
 | Scheduler | — | — | — | — | NOT SUBMITTED |
 | File Management | — | — | — | — | NOT SUBMITTED |
