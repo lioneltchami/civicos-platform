@@ -250,7 +250,7 @@ export default function ConsentDocs() {
             </p>
             <p className="mt-4 text-sm leading-7 text-white/72">
               Use the homepage for the software website field, this page for the
-              software documentation field, and the CivicOS square mark for the
+              software documentation field, and the CivicOS modular C mark for the
               software logo upload. This route is intentionally aligned to the
               Consent building block so reviewers land on Consent-specific
               context rather than on broader CMS or roadmap pages.

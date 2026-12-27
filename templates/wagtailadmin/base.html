@@ -1,0 +1,13 @@
+{% extends "wagtailadmin/base.html" %}
+{% load static %}
+
+{% block branding_logo %}
+  {# Sidebar is dark in the default Wagtail theme. #}
+  <img
+    src="{% static 'images/civicos-mark-dark.svg' %}"
+    alt="CivicOS"
+    width="28"
+    height="28"
+    class="civicos-admin-logo"
+  >
+{% endblock %}

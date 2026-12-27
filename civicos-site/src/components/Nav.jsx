@@ -39,14 +39,14 @@ export default function Nav() {
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-3" aria-label="CivicOS home">
             <img
-              src="/civicos-logo-wordmark.svg"
+              src="/civicos-wordmark-dark.svg"
               alt="CivicOS"
               className="hidden h-11 w-auto md:block lg:h-12"
             />
             <img
-              src="/civicos-mark-square.svg"
+              src="/civicos-mark-dark.svg"
               alt="CivicOS"
-              className="h-10 w-10 rounded-lg md:hidden"
+              className="h-10 w-10 md:hidden"
             />
           </Link>
 

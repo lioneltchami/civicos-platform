@@ -23,6 +23,13 @@
 
   {# Favicon #}
   <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+  <link rel="icon" href="{% static 'images/favicon.ico' %}" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="{% static 'images/civicos-mark-180.png' %}">
+
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.png' %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.png' %}">
+  {% block extra_head %}{% endblock %}
 
   {# Replace no-js with js if JavaScript is available #}
   <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
@@ -47,8 +54,14 @@
       {# Logo / home link #}
       <a class="site-header__logo" href="{% url 'wagtail_serve' '' %}">
         <span class="visually-hidden">{{ SITE_NAME }}</span>
-        {# Replace with actual logo image once available #}
-        <span class="site-header__logo-text" aria-hidden="true">{{ SITE_NAME }}</span>
+        {# Header background is dark, so use the dark lockup. #}
+        <img
+          class="site-header__logo-image"
+          src="{% static 'images/civicos-wordmark-dark.svg' %}"
+          alt=""
+          width="160"
+          height="54"
+        >
       </a>
 
       {# Primary navigation #}
@@ -151,6 +164,13 @@
         <nav aria-label="{% trans 'Footer navigation' %}">
           {% block footer_navigation %}{% endblock %}
         </nav>
+        <img
+          class="site-footer__logo"
+          src="{% static 'images/civicos-wordmark-dark.svg' %}"
+          alt="{{ SITE_NAME }}"
+          width="160"
+          height="54"
+        >
         <p class="site-footer__legal">
           {% now "Y" as current_year %}
           {% blocktrans with year=current_year %}

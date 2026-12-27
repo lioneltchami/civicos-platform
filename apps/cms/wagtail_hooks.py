@@ -83,5 +83,14 @@ def global_admin_css() -> str:
     <style>
       /* Highlight the locale badge in the page listing */
       .w-locale-indicator { font-weight: 600; }
+      .civicos-admin-logo { display: block; height: 1.75rem; width: auto; }
+      .login .civicos-admin-logo { height: 3.25rem; margin-inline: auto; }
+      .civicos-admin-logo--dark { display: none; }
+      html.w-theme-dark .civicos-admin-logo--light { display: none; }
+      html.w-theme-dark .civicos-admin-logo--dark { display: block; }
+      @media (prefers-color-scheme: dark) {
+        html.w-theme-system .civicos-admin-logo--light { display: none; }
+        html.w-theme-system .civicos-admin-logo--dark { display: block; }
+      }
     </style>
     """

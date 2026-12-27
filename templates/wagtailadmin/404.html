@@ -1,0 +1,13 @@
+{% extends "wagtailadmin/404.html" %}
+{% load static %}
+
+{% block branding_logo %}
+  <div class="page404__logo w-hidden sm:w-block">
+    <img
+      src="{% static 'images/civicos-mark-dark.svg' %}"
+      alt="CivicOS"
+      width="72"
+      height="72"
+    >
+  </div>
+{% endblock %}

@@ -111,6 +111,11 @@ export default function Home() {
 
         <div className="relative mx-auto grid max-w-7xl gap-16 px-6 pb-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,420px)] lg:px-8">
           <div className="max-w-4xl py-12">
+            <img
+              src="/civicos-wordmark-dark.svg"
+              alt="CivicOS"
+              className="mb-8 h-14 w-auto md:h-16"
+            />
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-200">
               <span className="h-2 w-2 rounded-full bg-sky-300" />
               Consent BB assessment target

@@ -1,0 +1,23 @@
+{% extends "wagtailadmin/login.html" %}
+{% load i18n static %}
+
+{% block branding_login %}{% trans "Sign in to CivicOS" %}{% endblock %}
+
+{% block branding_logo %}
+  <div class="login-logo">
+    <img
+      src="{% static 'images/civicos-wordmark.svg' %}"
+      alt="CivicOS"
+      width="220"
+      height="74"
+      class="civicos-admin-logo civicos-admin-logo--light"
+    >
+    <img
+      src="{% static 'images/civicos-wordmark-dark.svg' %}"
+      alt=""
+      width="220"
+      height="74"
+      class="civicos-admin-logo civicos-admin-logo--dark"
+    >
+  </div>
+{% endblock %}
