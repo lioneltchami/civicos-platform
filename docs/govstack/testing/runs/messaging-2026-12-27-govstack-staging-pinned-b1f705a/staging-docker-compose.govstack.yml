@@ -91,6 +91,9 @@ services:
     image: civicosgs-app:7ef9369
     restart: unless-stopped
     command: celery -A config.celery worker -Q default,celery --loglevel=info --concurrency=2
+    # The image healthcheck probes gunicorn on :8000, which a Celery worker does not serve.
+    healthcheck:
+      disable: true
     env_file: .env.staging
     depends_on:
       migrate:
