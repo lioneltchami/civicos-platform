@@ -97,7 +97,7 @@ CACHES = {
 # Celery — run tasks synchronously in development (no worker needed)
 # ---------------------------------------------------------------------------
 
-CELERY_TASK_ALWAYS_EAGER = True
+CELERY_TASK_ALWAYS_EAGER = env.bool("CELERY_TASK_ALWAYS_EAGER", default=True)
 CELERY_TASK_EAGER_PROPAGATES = True
 
 # ---------------------------------------------------------------------------

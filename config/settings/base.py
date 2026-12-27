@@ -109,6 +109,7 @@ LOCAL_APPS = [
     "apps.backoffice",
     "apps.auth_extension",  # Extends Django auth; named to avoid collision
     "apps.notifications",
+    "apps.messaging",
     "apps.consent",
     "apps.audit",
     "apps.api",
@@ -403,6 +404,8 @@ CELERY_TASK_ROUTES = {
     # Dispatched via transaction.on_commit() in BulkPaymentView / PrepaymentValidationView.
     "payments.process_bulk_payment_batch": {"queue": "payments"},
     "payments.validate_prepayment_async": {"queue": "payments"},
+    # GovStack Messaging BB — accepted email dispatches are delivered off-request.
+    "messaging.deliver_dispatch": {"queue": "default"},
 }
 
 # Task time limits — prevent runaway workers

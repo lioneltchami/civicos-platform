@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "candidate_id": "civicos-messaging-testing",
+  "building_block": "Messaging",
+  "official_repository": "GovStackWorkingGroup/bb-messaging",
+  "official_revision": "b1f705a06c227f3757725b26e565ad6b791560f3",
+  "official_suite": "test/openAPI",
+  "official_candidate_convention": "examples/<candidate>/test_entrypoint.sh --config api-suite",
+  "local_candidate_url": "http://127.0.0.1:3333/",
+  "civicos_surface": [
+    "apps/messaging/govstack_urls.py",
+    "apps/messaging/govstack_views.py",
+    "apps/messaging/tests/test_govstack_api.py"
+  ],
+  "adapter": {
+    "enabled": true,
+    "scope": "Inbound root-path prefix rewrite only: /send, /status, /callback and /healthcheck to CivicOS /api/v1/messaging/ or /health/.",
+    "policy": "No outbound calls, credentials, data transformation, or non-Messaging routes."
+  },
+  "target_policy": "local-only",
+  "claim_boundary": "candidate preparation only; not an API compliance result or certification",
+  "readiness": "NOT_READY",
+  "submission_guard": "NOT_READY: never present this artifact as staging, official, submitted, or certified evidence"
+}

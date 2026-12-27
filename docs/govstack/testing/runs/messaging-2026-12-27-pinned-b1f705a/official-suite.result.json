@@ -1,0 +1,4717 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "respond-to-an-email-sent-via-messaging-bb;callback-endpoint-successfully-responds-to-an-email-sent-via-messaging-bb-smoke-type-test",
+        "keyword": "Scenario",
+        "line": 5,
+        "name": "Callback endpoint successfully responds to an email sent via Messaging BB smoke type test",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 725492
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "Single email with given \"abcdef12345\" as api_key and valid payload is sent and returns string format requestUID",
+            "match": {
+              "location": "features/support/callback_email.js:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 144012794
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "\"POST\" request with given \"abcdef12345\" as api_key and a valid string format requestUID in the headers is sent",
+            "match": {
+              "location": "features/support/callback_email.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 88600744
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "The request contains \"Meta-info\" as meta and \"Q2xpZW50LXNwZWNpZmljIGNvbnRlbnQsIG1vc3QgbGlrZWx5IEpTT04=\" as content in the payload",
+            "match": {
+              "location": "features/support/callback_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 105863137
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 10,
+            "name": "The response from the /callback/email endpoint is received",
+            "match": {
+              "location": "features/support/callback_email.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 109785171
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "The /callback/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/callback_email.js:76"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 478115
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "The /callback/email response should have status 200",
+            "match": {
+              "location": "features/support/callback_email.js:84"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 210111
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "The /callback/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/callback_email.js:88"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 473335
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 85023
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/callback/email",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 4
+          },
+          {
+            "name": "@unit",
+            "line": 4
+          },
+          {
+            "name": "@positive",
+            "line": 4
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "respond-to-an-email-sent-via-messaging-bb;callback-endpoint-successfully-responds-to-a-batch-of-emails-sent-via-messaging-bb-smoke-type-test",
+        "keyword": "Scenario",
+        "line": 16,
+        "name": "Callback endpoint successfully responds to a batch of emails sent via Messaging BB smoke type test",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 141945
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 18,
+            "name": "Batch of emails with given \"abcdef12345\" as api_key and valid payload is sent and returns string format requestUID",
+            "match": {
+              "location": "features/support/callback_email.js:97"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 133103022
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 19,
+            "name": "\"POST\" request with given \"abcdef12345\" as api_key and a valid string format requestUID in the headers is sent",
+            "match": {
+              "location": "features/support/callback_email.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 75643755
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "The request contains \"Meta-info\" as meta and \"Q2xpZW50LXNwZWNpZmljIGNvbnRlbnQsIG1vc3QgbGlrZWx5IEpTT04=\" as content in the payload",
+            "match": {
+              "location": "features/support/callback_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 95934884
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "The response from the /callback/email endpoint is received",
+            "match": {
+              "location": "features/support/callback_email.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 111657512
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "The /callback/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/callback_email.js:76"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 135565
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "The /callback/email response should have status 200",
+            "match": {
+              "location": "features/support/callback_email.js:84"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 62718
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "The /callback/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/callback_email.js:88"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 118045
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 34752
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/callback/email",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 15
+          },
+          {
+            "name": "@unit",
+            "line": 15
+          },
+          {
+            "name": "@positive",
+            "line": 15
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "respond-to-an-email-sent-via-messaging-bb;callback-endpoint-successfully-responds-to-an-email-sent-via-messaging-bb",
+        "keyword": "Scenario Outline",
+        "line": 39,
+        "name": "Callback endpoint successfully responds to an email sent via Messaging BB",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 50533
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 29,
+            "name": "Single email with given \"abcdef12345\" as api_key and valid payload is sent and returns string format requestUID",
+            "match": {
+              "location": "features/support/callback_email.js:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 196793928
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 30,
+            "name": "\"POST\" request with given \"abcdef12345\" as api_key and a valid string format requestUID in the headers is sent",
+            "match": {
+              "location": "features/support/callback_email.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 106350979
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "The request contains \"Meta-info\" as meta and \"ewogICJyZWNpcGllbnRJbmZvIjogewogICAgImVtYWlsIjogImN1c3RvbWVyQGV4YW1wbGUuY29tIiwKICAgICJlbWFpbENDIjogImN1c3RvbWVyLWNjQGV4YW1wbGUuY29tIiwKICAgICJlbWFpbEJDQyI6ICJjdXN0b21lci1iY2NAZXhhbXBsZS5jb20iLAogICAgIm5hbWUiOiAiRXhhbXBsZSBDdXN0b21lciIKICB9Cn0=\" as content in the payload",
+            "match": {
+              "location": "features/support/callback_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 210084974
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 32,
+            "name": "The response from the /callback/email endpoint is received",
+            "match": {
+              "location": "features/support/callback_email.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 102603319
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 33,
+            "name": "The /callback/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/callback_email.js:76"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 150494
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 34,
+            "name": "The /callback/email response should have status 200",
+            "match": {
+              "location": "features/support/callback_email.js:84"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36769
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 35,
+            "name": "The /callback/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/callback_email.js:88"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 111091
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 22022
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/callback/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 26
+          },
+          {
+            "name": "@positive",
+            "line": 26
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "respond-to-an-email-sent-via-messaging-bb;callback-endpoint-successfully-responds-to-an-email-sent-via-messaging-bb",
+        "keyword": "Scenario Outline",
+        "line": 40,
+        "name": "Callback endpoint successfully responds to an email sent via Messaging BB",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 51352
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 29,
+            "name": "Single email with given \"abcdef12345\" as api_key and valid payload is sent and returns string format requestUID",
+            "match": {
+              "location": "features/support/callback_email.js:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 201392122
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 30,
+            "name": "\"POST\" request with given \"abcdef12345\" as api_key and a valid string format requestUID in the headers is sent",
+            "match": {
+              "location": "features/support/callback_email.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 127440653
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "The request contains \"Meta-info\" as meta and \"ewogICJyZWNpcGllbnRJbmZvIjogewogICAgImVtYWlsIjogImN1c3RvbWVyMkBleGFtcGxlLmNvbSIsCiAgICAiZW1haWxDQyI6ICJjdXN0b21lcjItY2NAZXhhbXBsZS5jb20iLAogICAgImVtYWlsQkNDIjogImN1c3RvbWVyMi1iY2NAZXhhbXBsZS5jb20iLAogICAgIm5hbWUiOiAiRXhhbXBsZSBDdXN0b21lciIKICB9Cn0=\" as content in the payload",
+            "match": {
+              "location": "features/support/callback_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 185678833
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 32,
+            "name": "The response from the /callback/email endpoint is received",
+            "match": {
+              "location": "features/support/callback_email.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 215376607
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 33,
+            "name": "The /callback/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/callback_email.js:76"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 151319
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 34,
+            "name": "The /callback/email response should have status 200",
+            "match": {
+              "location": "features/support/callback_email.js:84"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31361
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 35,
+            "name": "The /callback/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/callback_email.js:88"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 101505
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 24434
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/callback/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 26
+          },
+          {
+            "name": "@positive",
+            "line": 26
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "respond-to-an-email-sent-via-messaging-bb;callback-endpoint-is-unable-to-respond-to-an-email-sent-via-messaging-bb-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 57,
+        "name": "Callback endpoint is unable to respond to an email sent via Messaging BB due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 274381
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 46,
+            "name": "Single email with given \"abcdef12345\" as api_key and valid payload is sent and returns string format requestUID",
+            "match": {
+              "location": "features/support/callback_email.js:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 224032791
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 47,
+            "name": "\"GET\" request with given \"abcdef12345\" as api_key and a valid string format requestUID in the headers is sent",
+            "match": {
+              "location": "features/support/callback_email.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 93007975
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "The request contains \"Meta-info\" as meta and \"ewogICJyZWNpcGllbnRJbmZvIjogewogICAgImVtYWlsIjogImN1c3RvbWVyQGV4YW1wbGUuY29tIiwKICAgICJlbWFpbENDIjogImN1c3RvbWVyLWNjQGV4YW1wbGUuY29tIiwKICAgICJlbWFpbEJDQyI6ICJjdXN0b21lci1iY2NAZXhhbXBsZS5jb20iLAogICAgIm5hbWUiOiAiRXhhbXBsZSBDdXN0b21lciIKICB9Cn0=\" as content in the payload",
+            "match": {
+              "location": "features/support/callback_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 87899605
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 49,
+            "name": "The response from the /callback/email endpoint is received",
+            "match": {
+              "location": "features/support/callback_email.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 79763762
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 50,
+            "name": "The /callback/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/callback_email.js:76"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 144001
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 51,
+            "name": "The /callback/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/callback_email.js:120"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 178276
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 52,
+            "name": "The /callback/email response should contain Allow header with POST method which is allowed",
+            "match": {
+              "location": "features/support/callback_email.js:125"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 100552
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 53,
+            "name": "The /callback/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/callback_email.js:88"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 81644
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 186306
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/callback/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 43
+          },
+          {
+            "name": "@negative",
+            "line": 43
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "respond-to-an-email-sent-via-messaging-bb;callback-endpoint-is-unable-to-respond-to-an-email-sent-via-messaging-bb-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 58,
+        "name": "Callback endpoint is unable to respond to an email sent via Messaging BB due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 54075
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 46,
+            "name": "Single email with given \"abcdef12345\" as api_key and valid payload is sent and returns string format requestUID",
+            "match": {
+              "location": "features/support/callback_email.js:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 123356811
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 47,
+            "name": "\"PUT\" request with given \"abcdef12345\" as api_key and a valid string format requestUID in the headers is sent",
+            "match": {
+              "location": "features/support/callback_email.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 100014681
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "The request contains \"Meta-info\" as meta and \"ewogICJyZWNpcGllbnRJbmZvIjogewogICAgImVtYWlsIjogImN1c3RvbWVyMkBleGFtcGxlLmNvbSIsCiAgICAiZW1haWxDQyI6ICJjdXN0b21lcjItY2NAZXhhbXBsZS5jb20iLAogICAgImVtYWlsQkNDIjogImN1c3RvbWVyMi1iY2NAZXhhbXBsZS5jb20iLAogICAgIm5hbWUiOiAiRXhhbXBsZSBDdXN0b21lciIKICB9Cn0=\" as content in the payload",
+            "match": {
+              "location": "features/support/callback_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 75298891
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 49,
+            "name": "The response from the /callback/email endpoint is received",
+            "match": {
+              "location": "features/support/callback_email.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 79307332
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 50,
+            "name": "The /callback/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/callback_email.js:76"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 139251
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 51,
+            "name": "The /callback/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/callback_email.js:120"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36188
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 52,
+            "name": "The /callback/email response should contain Allow header with POST method which is allowed",
+            "match": {
+              "location": "features/support/callback_email.js:125"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 43201
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 53,
+            "name": "The /callback/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/callback_email.js:88"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 75558
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 12622
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/callback/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 43
+          },
+          {
+            "name": "@negative",
+            "line": 43
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "respond-to-an-email-sent-via-messaging-bb;callback-endpoint-is-unable-to-respond-to-an-email-sent-via-messaging-bb-due-to-missing-api_key-header-in-the-request",
+        "keyword": "Scenario",
+        "line": 62,
+        "name": "Callback endpoint is unable to respond to an email sent via Messaging BB due to missing api_key header in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 34923
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 64,
+            "name": "Single email with given \"abcdef12345\" as api_key and valid payload is sent and returns string format requestUID",
+            "match": {
+              "location": "features/support/callback_email.js:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 139719670
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 65,
+            "name": "\"POST\" request with given valid string format requestUID in the header is sent",
+            "match": {
+              "location": "features/support/callback_email.js:135"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 83898920
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 66,
+            "name": "The request contains \"Meta-info\" as meta and \"Q2xpZW50LXNwZWNpZmljIGNvbnRlbnQsIG1vc3QgbGlrZWx5IEpTT04=\" as content in the payload",
+            "match": {
+              "location": "features/support/callback_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 67339943
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 67,
+            "name": "The request is missing required api_key in the header",
+            "match": {
+              "location": "features/support/callback_email.js:145"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 220649
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 68,
+            "name": "The response from the /callback/email endpoint is received",
+            "match": {
+              "location": "features/support/callback_email.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 79237895
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 69,
+            "name": "The /callback/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/callback_email.js:76"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 139431
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 70,
+            "name": "The /callback/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/callback_email.js:120"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 32432
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 71,
+            "name": "The /callback/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/callback_email.js:88"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 99068
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 12349
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/callback/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 61
+          },
+          {
+            "name": "@negative",
+            "line": 61
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "respond-to-an-email-sent-via-messaging-bb;callback-endpoint-is-unable-to-respond-to-an-email-sent-via-messaging-bb-due-to-missing-requestuid-header-in-the-request",
+        "keyword": "Scenario",
+        "line": 74,
+        "name": "Callback endpoint is unable to respond to an email sent via Messaging BB due to missing requestUID header in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 33226
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 76,
+            "name": "Callback endpoint is called without required requestUID",
+            "match": {
+              "location": "features/support/callback_email.js:152"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 122568
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 77,
+            "name": "\"POST\" request with given \"abcdef12345\" as api_key in the header is sent",
+            "match": {
+              "location": "features/support/callback_email.js:157"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 90261469
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 78,
+            "name": "The request contains \"Meta-info\" as meta and \"Q2xpZW50LXNwZWNpZmljIGNvbnRlbnQsIG1vc3QgbGlrZWx5IEpTT04=\" as content in the payload",
+            "match": {
+              "location": "features/support/callback_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 135558847
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 79,
+            "name": "The request is missing required requestUID in the header",
+            "match": {
+              "location": "features/support/callback_email.js:167"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 220079
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 80,
+            "name": "The response from the /callback/email endpoint is received",
+            "match": {
+              "location": "features/support/callback_email.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 148484179
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 81,
+            "name": "The /callback/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/callback_email.js:76"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 149103
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 82,
+            "name": "The /callback/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/callback_email.js:120"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 41340
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 83,
+            "name": "The /callback/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/callback_email.js:88"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 115283
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 14881
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/callback/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 73
+          },
+          {
+            "name": "@negative",
+            "line": 73
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "respond-to-an-email-sent-via-messaging-bb;callback-endpoint-is-unable-to-respond-to-an-email-sent-via-messaging-bb-due-to-missing-payload-in-the-request",
+        "keyword": "Scenario",
+        "line": 86,
+        "name": "Callback endpoint is unable to respond to an email sent via Messaging BB due to missing payload in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 39587
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 88,
+            "name": "Single email with given \"abcdef12345\" as api_key and valid payload is sent and returns string format requestUID",
+            "match": {
+              "location": "features/support/callback_email.js:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 210044321
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 89,
+            "name": "\"POST\" request with given \"abcdef12345\" as api_key and a valid string format requestUID in the headers is sent",
+            "match": {
+              "location": "features/support/callback_email.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 129163697
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 90,
+            "name": "The request is missing required payload",
+            "match": {
+              "location": "features/support/callback_email.js:174"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 228000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 91,
+            "name": "The response from the /callback/email endpoint is received",
+            "match": {
+              "location": "features/support/callback_email.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 110415155
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 92,
+            "name": "The /callback/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/callback_email.js:76"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 150873
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 93,
+            "name": "The /callback/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/callback_email.js:120"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 37754
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 94,
+            "name": "The /callback/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/callback_email.js:88"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 96153
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 13992
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/callback/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 85
+          },
+          {
+            "name": "@negative",
+            "line": 85
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "respond-to-an-email-sent-via-messaging-bb",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Respond to an email sent via Messaging BB",
+    "tags": [
+      {
+        "name": "@method=POST",
+        "line": 1
+      },
+      {
+        "name": "@endpoint=/callback/email",
+        "line": 1
+      }
+    ],
+    "uri": "features/callback_email.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "send-batch-emails;user-successfully-sends-a-batch-email-smoke-type-test",
+        "keyword": "Scenario",
+        "line": 5,
+        "name": "User successfully sends a batch email smoke type test",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 174783
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "User wants to send a batch emails",
+            "match": {
+              "location": "features/support/send_email_batch.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 75995
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "User sends \"POST\" request to /send/email/batch url with given \"xyz0987\" as api_key and required body",
+            "match": {
+              "location": "features/support/send_email_batch.js:32"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 294222
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 9,
+            "name": "User receives a response from /send/email/batch endpoint",
+            "match": {
+              "location": "features/support/send_email_batch.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 209717694
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "The /send/email/batch response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_batch.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 281766
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "The /send/email/batch response should have status 200",
+            "match": {
+              "location": "features/support/send_email_batch.js:61"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 62349
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "The /send/email/batch response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/send_email_batch.js:65"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 99868
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "The /send/email/batch response should match json schema",
+            "match": {
+              "location": "features/support/send_email_batch.js:73"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8259833
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 56225
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/batch",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 4
+          },
+          {
+            "name": "@unit",
+            "line": 4
+          },
+          {
+            "name": "@positive",
+            "line": 4
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "send-batch-emails;user-is-unable-to-send-a-batch-emails-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 28,
+        "name": "User is unable to send a batch emails due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 33860
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "User wants to send a batch emails",
+            "match": {
+              "location": "features/support/send_email_batch.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 78755
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "User sends \"GET\" request to /send/email/batch url with given \"xyz12345\" as api_key and required body",
+            "match": {
+              "location": "features/support/send_email_batch.js:32"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 148312
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "User receives a response from /send/email/batch endpoint",
+            "match": {
+              "location": "features/support/send_email_batch.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 118409137
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "The /send/email/batch response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_batch.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 348136
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "The /send/email/batch response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/send_email_batch.js:81"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 191068
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "The /send/email/batch response should contain Allow header with POST method which is allowed",
+            "match": {
+              "location": "features/support/send_email_batch.js:86"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 73228
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 12263
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/batch",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 16
+          },
+          {
+            "name": "@negative",
+            "line": 16
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "send-batch-emails;user-is-unable-to-send-a-batch-emails-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 29,
+        "name": "User is unable to send a batch emails due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 37315
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "User wants to send a batch emails",
+            "match": {
+              "location": "features/support/send_email_batch.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36782
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "User sends \"DELETE\" request to /send/email/batch url with given \"xyz12345\" as api_key and required body",
+            "match": {
+              "location": "features/support/send_email_batch.js:32"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 162924
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "User receives a response from /send/email/batch endpoint",
+            "match": {
+              "location": "features/support/send_email_batch.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 106889053
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "The /send/email/batch response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_batch.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 126640
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "The /send/email/batch response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/send_email_batch.js:81"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31398
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "The /send/email/batch response should contain Allow header with POST method which is allowed",
+            "match": {
+              "location": "features/support/send_email_batch.js:86"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 28594
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 18071
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/batch",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 16
+          },
+          {
+            "name": "@negative",
+            "line": 16
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "send-batch-emails;user-is-unable-to-send-a-batch-emails-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 30,
+        "name": "User is unable to send a batch emails due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 29330
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "User wants to send a batch emails",
+            "match": {
+              "location": "features/support/send_email_batch.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 26472
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "User sends \"PUT\" request to /send/email/batch url with given \"xyz12345\" as api_key and required body",
+            "match": {
+              "location": "features/support/send_email_batch.js:32"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 142012
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "User receives a response from /send/email/batch endpoint",
+            "match": {
+              "location": "features/support/send_email_batch.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 156212379
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "The /send/email/batch response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_batch.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 132352
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "The /send/email/batch response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/send_email_batch.js:81"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 41779
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "The /send/email/batch response should contain Allow header with POST method which is allowed",
+            "match": {
+              "location": "features/support/send_email_batch.js:86"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31646
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 11754
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/batch",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 16
+          },
+          {
+            "name": "@negative",
+            "line": 16
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "send-batch-emails",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Send batch emails",
+    "tags": [
+      {
+        "name": "@method=POST",
+        "line": 1
+      },
+      {
+        "name": "@endpoint=/send/email/batch",
+        "line": 1
+      }
+    ],
+    "uri": "features/send_email_batch.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "send-single-email;user-successfully-sends-an-email-smoke-type-test",
+        "keyword": "Scenario",
+        "line": 5,
+        "name": "User successfully sends an email smoke type test",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 161442
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "User wants to send a single email",
+            "match": {
+              "location": "features/support/send_email_single.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 43477
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "User sends \"POST\" request with given \"abcdef12345\" as api_key and required body",
+            "match": {
+              "location": "features/support/send_email_single.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 116180335
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 9,
+            "name": "User receives a response from /send/email/single endpoint",
+            "match": {
+              "location": "features/support/send_email_single.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 151611493
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "The /send/email/single response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_single.js:46"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 267520
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "The /send/email/single response should have status 200",
+            "match": {
+              "location": "features/support/send_email_single.js:54"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 74920
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "The /send/email/single response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/send_email_single.js:58"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 273135
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "The /send/email/single response should match json schema",
+            "match": {
+              "location": "features/support/send_email_single.js:66"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 331595
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 40702
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/single",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 4
+          },
+          {
+            "name": "@unit",
+            "line": 4
+          },
+          {
+            "name": "@positive",
+            "line": 4
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "send-single-email;user-is-unable-to-send-an-email-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 28,
+        "name": "User is unable to send an email due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 29970
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "User wants to send a single email",
+            "match": {
+              "location": "features/support/send_email_single.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 33132
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "User sends \"GET\" request with given \"abcdef12345\" as api_key and required body",
+            "match": {
+              "location": "features/support/send_email_single.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 99304612
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "User receives a response from /send/email/single endpoint",
+            "match": {
+              "location": "features/support/send_email_single.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 87713448
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "The /send/email/single response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_single.js:46"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 135696
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "The /send/email/single response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/send_email_single.js:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 208819
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "The /send/email/single response should contain Allow header with POST method which is allowed",
+            "match": {
+              "location": "features/support/send_email_single.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 76273
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 13019
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/single",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 16
+          },
+          {
+            "name": "@negative",
+            "line": 16
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "send-single-email;user-is-unable-to-send-an-email-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 29,
+        "name": "User is unable to send an email due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 30501
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "User wants to send a single email",
+            "match": {
+              "location": "features/support/send_email_single.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 24933
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "User sends \"DELETE\" request with given \"abcdef12345\" as api_key and required body",
+            "match": {
+              "location": "features/support/send_email_single.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 84537037
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "User receives a response from /send/email/single endpoint",
+            "match": {
+              "location": "features/support/send_email_single.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 71955622
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "The /send/email/single response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_single.js:46"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 148844
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "The /send/email/single response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/send_email_single.js:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 38349
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "The /send/email/single response should contain Allow header with POST method which is allowed",
+            "match": {
+              "location": "features/support/send_email_single.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 34451
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 11649
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/single",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 16
+          },
+          {
+            "name": "@negative",
+            "line": 16
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "send-single-email;user-is-unable-to-send-an-email-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 30,
+        "name": "User is unable to send an email due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 29723
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "User wants to send a single email",
+            "match": {
+              "location": "features/support/send_email_single.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 18581
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "User sends \"PUT\" request with given \"abcdef12345\" as api_key and required body",
+            "match": {
+              "location": "features/support/send_email_single.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 79167620
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "User receives a response from /send/email/single endpoint",
+            "match": {
+              "location": "features/support/send_email_single.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 72033768
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "The /send/email/single response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_single.js:46"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 136005
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "The /send/email/single response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/send_email_single.js:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36309
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "The /send/email/single response should contain Allow header with POST method which is allowed",
+            "match": {
+              "location": "features/support/send_email_single.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 33075
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 12773
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/single",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 16
+          },
+          {
+            "name": "@negative",
+            "line": 16
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "send-single-email;user-is-unable-to-send-an-email-due-to-missing-required-api_key-in-the-request",
+        "keyword": "Scenario",
+        "line": 34,
+        "name": "User is unable to send an email due to missing required api_key in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 29778
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 36,
+            "name": "User wants to send a single email",
+            "match": {
+              "location": "features/support/send_email_single.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 18251
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 37,
+            "name": "User sends \"POST\" request with required body",
+            "match": {
+              "location": "features/support/send_email_single.js:86"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 95200073
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "But ",
+            "line": 38,
+            "name": "The request is missing an api_key",
+            "match": {
+              "location": "features/support/send_email_single.js:94"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 214188
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 39,
+            "name": "User receives a response from /send/email/single endpoint",
+            "match": {
+              "location": "features/support/send_email_single.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 104837220
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 40,
+            "name": "The /send/email/single response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_single.js:46"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 134705
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 41,
+            "name": "The /send/email/single response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/send_email_single.js:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 40596
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 12582
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/single",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 33
+          },
+          {
+            "name": "@negative",
+            "line": 33
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "send-single-email;user-is-unable-to-send-an-email-due-to-missing-required-body-in-the-request",
+        "keyword": "Scenario",
+        "line": 44,
+        "name": "User is unable to send an email due to missing required body in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 31489
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 46,
+            "name": "User wants to send a single email",
+            "match": {
+              "location": "features/support/send_email_single.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 20535
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 47,
+            "name": "User sends \"POST\" request with given \"abcdef12345\" as api_key",
+            "match": {
+              "location": "features/support/send_email_single.js:101"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 104481544
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "But ",
+            "line": 48,
+            "name": "The request is missing a body",
+            "match": {
+              "location": "features/support/send_email_single.js:111"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 209794
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 49,
+            "name": "User receives a response from /send/email/single endpoint",
+            "match": {
+              "location": "features/support/send_email_single.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 100765919
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 50,
+            "name": "The /send/email/single response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_single.js:46"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 139572
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 51,
+            "name": "The /send/email/single response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/send_email_single.js:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 42518
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 13373
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/single",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 43
+          },
+          {
+            "name": "@negative",
+            "line": 43
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "send-single-email;user-is-unable-to-send-an-email-due-to-missing-required-api_key-and-body-in-the-request",
+        "keyword": "Scenario",
+        "line": 54,
+        "name": "User is unable to send an email due to missing required api_key and body in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 34389
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 56,
+            "name": "User wants to send a single email",
+            "match": {
+              "location": "features/support/send_email_single.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 21936
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 57,
+            "name": "User sends \"POST\" request without required body and api_key",
+            "match": {
+              "location": "features/support/send_email_single.js:115"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 79056715
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 58,
+            "name": "User receives a response from /send/email/single endpoint",
+            "match": {
+              "location": "features/support/send_email_single.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 76115042
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 59,
+            "name": "The /send/email/single response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/send_email_single.js:46"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 152436
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 60,
+            "name": "The /send/email/single response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/send_email_single.js:74"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 37674
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 12962
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=POST",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/send/email/single",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 53
+          },
+          {
+            "name": "@negative",
+            "line": 53
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "send-single-email",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Send single email",
+    "tags": [
+      {
+        "name": "@method=POST",
+        "line": 1
+      },
+      {
+        "name": "@endpoint=/send/email/single",
+        "line": 1
+      }
+    ],
+    "uri": "features/send_email_single.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-successfully-checks-a-status-of-an-email-smoke-type-test",
+        "keyword": "Scenario",
+        "line": 5,
+        "name": "User successfully checks a status of an email smoke type test",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 231209
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "User has sent a single email with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 181975042
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 211000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "User sends \"GET\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 85446497
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "User selects to see all statuses \"scheduled\", \"processing\", \"deferred\", \"bounced\", \"not sent\" and \"delivered\"",
+            "match": {
+              "location": "features/support/status_email.js:73"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 565845
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 114293112
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 291485
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "The /status/email response should have status 200",
+            "match": {
+              "location": "features/support/status_email.js:96"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 91670
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "The /status/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/status_email.js:100"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 141708
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "The /status/email response should match json schema",
+            "match": {
+              "location": "features/support/status_email.js:108"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 762676
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "The /status/email response should have all statuses which the user selected",
+            "match": {
+              "location": "features/support/status_email.js:114"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 441955
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 43050
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 4
+          },
+          {
+            "name": "@unit",
+            "line": 4
+          },
+          {
+            "name": "@positive",
+            "line": 4
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-successfully-checks-a-status-of-emails-sent-in-batch-smoke-type-test",
+        "keyword": "Scenario",
+        "line": 20,
+        "name": "User successfully checks a status of emails sent in batch smoke type test",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 39488
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 22,
+            "name": "User has sent a batch of emails with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:144"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 121575498
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 103293
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 24,
+            "name": "User sends \"GET\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 91642891
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 25,
+            "name": "User selects to see all statuses \"scheduled\", \"processing\", \"deferred\", \"bounced\", \"not_sent\" and \"delivered\"",
+            "match": {
+              "location": "features/support/status_email.js:73"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 306325
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 26,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 111776533
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 27,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 149092
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 28,
+            "name": "The /status/email response should have status 200",
+            "match": {
+              "location": "features/support/status_email.js:96"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 38687
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 29,
+            "name": "The /status/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/status_email.js:100"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 88364
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "The /status/email response should match json schema",
+            "match": {
+              "location": "features/support/status_email.js:108"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 452758
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "The /status/email response should have all statuses which the user selected",
+            "match": {
+              "location": "features/support/status_email.js:114"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 113113
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 15733
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 19
+          },
+          {
+            "name": "@unit",
+            "line": 19
+          },
+          {
+            "name": "@positive",
+            "line": 19
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-successfully-checks-a-status-of-an-email",
+        "keyword": "Scenario Outline",
+        "line": 50,
+        "name": "User successfully checks a status of an email",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 34139
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 37,
+            "name": "User has sent a single email with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 239460302
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 38,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 102542
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 39,
+            "name": "User sends \"GET\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 98195481
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 40,
+            "name": "User selects to fetch the data for: \"scheduled\"",
+            "match": {
+              "location": "features/support/status_email.js:166"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 405789
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 41,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 111587940
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 42,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 142028
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 43,
+            "name": "The /status/email response should have status 200",
+            "match": {
+              "location": "features/support/status_email.js:96"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 32817
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 44,
+            "name": "The /status/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/status_email.js:100"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 92252
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 45,
+            "name": "The /status/email response should match json schema",
+            "match": {
+              "location": "features/support/status_email.js:108"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 271467
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 46,
+            "name": "The /status/email response should have all statuses which the user selected",
+            "match": {
+              "location": "features/support/status_email.js:114"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 124660
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 16059
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 34
+          },
+          {
+            "name": "@positive",
+            "line": 34
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-successfully-checks-a-status-of-an-email",
+        "keyword": "Scenario Outline",
+        "line": 51,
+        "name": "User successfully checks a status of an email",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 36909
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 37,
+            "name": "User has sent a single email with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 154303530
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 38,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 107517
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 39,
+            "name": "User sends \"GET\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 83528945
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 40,
+            "name": "User selects to fetch the data for: \"processing, deferred, bounced\"",
+            "match": {
+              "location": "features/support/status_email.js:166"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 333082
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 41,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 119939588
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 42,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 151862
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 43,
+            "name": "The /status/email response should have status 200",
+            "match": {
+              "location": "features/support/status_email.js:96"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 39190
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 44,
+            "name": "The /status/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/status_email.js:100"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 102909
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 45,
+            "name": "The /status/email response should match json schema",
+            "match": {
+              "location": "features/support/status_email.js:108"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 270368
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 46,
+            "name": "The /status/email response should have all statuses which the user selected",
+            "match": {
+              "location": "features/support/status_email.js:114"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 90345
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 15024
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 34
+          },
+          {
+            "name": "@positive",
+            "line": 34
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-successfully-checks-a-status-of-an-email",
+        "keyword": "Scenario Outline",
+        "line": 52,
+        "name": "User successfully checks a status of an email",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 117105
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 37,
+            "name": "User has sent a single email with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 142020814
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 38,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 105711
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 39,
+            "name": "User sends \"GET\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 99288151
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 40,
+            "name": "User selects to fetch the data for: \"not sent, delivered\"",
+            "match": {
+              "location": "features/support/status_email.js:166"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 192974
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 41,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 111874805
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 42,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 136252
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 43,
+            "name": "The /status/email response should have status 200",
+            "match": {
+              "location": "features/support/status_email.js:96"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 37059
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 44,
+            "name": "The /status/email response should have \"content-type\": \"application/json\" header",
+            "match": {
+              "location": "features/support/status_email.js:100"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 96894
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 45,
+            "name": "The /status/email response should match json schema",
+            "match": {
+              "location": "features/support/status_email.js:108"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 477229
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 46,
+            "name": "The /status/email response should have all statuses which the user selected",
+            "match": {
+              "location": "features/support/status_email.js:114"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 109821
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 18755
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 34
+          },
+          {
+            "name": "@positive",
+            "line": 34
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-cannot-check-the-status-the-single-email-sent-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 69,
+        "name": "User cannot check the status the single email sent due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 38948
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 58,
+            "name": "User has sent a single email with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 127055220
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 59,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 126564
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 60,
+            "name": "User sends \"POST\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 126312927
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 61,
+            "name": "User selects to see all statuses \"scheduled\", \"processing\", \"deferred\", \"bounced\", \"not_sent\" and \"delivered\"",
+            "match": {
+              "location": "features/support/status_email.js:73"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 607900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 62,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 111698402
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 63,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 143545
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 64,
+            "name": "The /status/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/status_email.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 161632
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 65,
+            "name": "The /status/email response should contain Allow header with GET method which is allowed",
+            "match": {
+              "location": "features/support/status_email.js:183"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 70744
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 12374
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 55
+          },
+          {
+            "name": "@negative",
+            "line": 55
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-cannot-check-the-status-the-single-email-sent-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 70,
+        "name": "User cannot check the status the single email sent due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 36853
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 58,
+            "name": "User has sent a single email with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 263375274
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 59,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 111707
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 60,
+            "name": "User sends \"PUT\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 174252613
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 61,
+            "name": "User selects to see all statuses \"scheduled\", \"processing\", \"deferred\", \"bounced\", \"not_sent\" and \"delivered\"",
+            "match": {
+              "location": "features/support/status_email.js:73"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 241154
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 62,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 141015679
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 63,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 137806
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 64,
+            "name": "The /status/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/status_email.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 40919
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 65,
+            "name": "The /status/email response should contain Allow header with GET method which is allowed",
+            "match": {
+              "location": "features/support/status_email.js:183"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 37678
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 14262
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 55
+          },
+          {
+            "name": "@negative",
+            "line": 55
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-cannot-check-the-status-of-emails-sent-in-batch-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 87,
+        "name": "User cannot check the status of emails sent in batch due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 88481
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 76,
+            "name": "User has sent a batch of emails with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:144"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 248203913
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 77,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 97537
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 78,
+            "name": "User sends \"POST\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 129011981
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 79,
+            "name": "User selects to see all statuses \"scheduled\", \"processing\", \"deferred\", \"bounced\", \"not_sent\" and \"delivered\"",
+            "match": {
+              "location": "features/support/status_email.js:73"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 246613
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 80,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 146717902
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 81,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 148799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 82,
+            "name": "The /status/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/status_email.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 43993
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 83,
+            "name": "The /status/email response should contain Allow header with GET method which is allowed",
+            "match": {
+              "location": "features/support/status_email.js:183"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 38257
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 16795
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 73
+          },
+          {
+            "name": "@negative",
+            "line": 73
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-cannot-check-the-status-of-emails-sent-in-batch-due-to-unallowed-method-in-the-request",
+        "keyword": "Scenario Outline",
+        "line": 88,
+        "name": "User cannot check the status of emails sent in batch due to unallowed method in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 46010
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 76,
+            "name": "User has sent a batch of emails with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:144"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 177580896
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 77,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 112017
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 78,
+            "name": "User sends \"PUT\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 150222906
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 79,
+            "name": "User selects to see all statuses \"scheduled\", \"processing\", \"deferred\", \"bounced\", \"not_sent\" and \"delivered\"",
+            "match": {
+              "location": "features/support/status_email.js:73"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 231981
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 80,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 111823268
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 81,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 253253
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 82,
+            "name": "The /status/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/status_email.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 59268
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 83,
+            "name": "The /status/email response should contain Allow header with GET method which is allowed",
+            "match": {
+              "location": "features/support/status_email.js:183"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 43804
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 19056
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 73
+          },
+          {
+            "name": "@negative",
+            "line": 73
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-is-unable-to-check-the-status-of-an-email-due-to-missing-required-api_key-in-the-request",
+        "keyword": "Scenario",
+        "line": 105,
+        "name": "User is unable to check the status of an email due to missing required api_key in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 40689
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 94,
+            "name": "User has sent a single email with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 385150767
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 95,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 124300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 96,
+            "name": "User sends \"GET\" request with valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:196"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 100971582
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 97,
+            "name": "User selects to see all statuses \"scheduled\", \"processing\", \"deferred\", \"bounced\", \"not sent\" and \"delivered\"",
+            "match": {
+              "location": "features/support/status_email.js:73"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 254135
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 98,
+            "name": "The /status/email request is missing an api_key",
+            "match": {
+              "location": "features/support/status_email.js:204"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 136066
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 99,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 135311193
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 100,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 163973
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 101,
+            "name": "The /status/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/status_email.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 48974
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 18283
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 91
+          },
+          {
+            "name": "@negative",
+            "line": 91
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-is-unable-to-check-the-status-of-an-email-due-to-missing-required-requestuid-in-the-request",
+        "keyword": "Scenario",
+        "line": 108,
+        "name": "User is unable to check the status of an email due to missing required requestUID in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 49321
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 110,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 43583
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 111,
+            "name": "User sends \"GET\" request with \"abcdef12345\" as api_key",
+            "match": {
+              "location": "features/support/status_email.js:211"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 103000015
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 112,
+            "name": "User selects to see all statuses \"scheduled\", \"processing\", \"deferred\", \"bounced\", \"not sent\" and \"delivered\"",
+            "match": {
+              "location": "features/support/status_email.js:73"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 245080
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 113,
+            "name": "The /status/email request is missing a requestUID",
+            "match": {
+              "location": "features/support/status_email.js:219"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 149701
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 114,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 143253153
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 115,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 166306
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 116,
+            "name": "The /status/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/status_email.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 49376
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 31715
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 107
+          },
+          {
+            "name": "@negative",
+            "line": 107
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-is-unable-to-check-the-status-of-an-email-due-to-missing-required-status-in-the-request",
+        "keyword": "Scenario",
+        "line": 132,
+        "name": "User is unable to check the status of an email due to missing required status in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 39859
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 122,
+            "name": "User has sent a single email with given \"abcdef12345\" as api_key and valid payload and got requestUID",
+            "match": {
+              "location": "features/support/status_email.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 175671247
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 123,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 107493
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 124,
+            "name": "User sends \"GET\" request with \"abcdef12345\" as api_key and valid requestUID",
+            "match": {
+              "location": "features/support/status_email.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 90702767
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 125,
+            "name": "User did not select any statuses that he wants to fetch",
+            "match": {
+              "location": "features/support/status_email.js:226"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 221847
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 126,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 91330792
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 127,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 157304
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 128,
+            "name": "The /status/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/status_email.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 57441
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 15494
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 119
+          },
+          {
+            "name": "@negative",
+            "line": 119
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "get-an-overview-of-sent-emails-statuses;user-is-unable-to-check-the-status-of-the-email-due-to-missing-required-api_key,-requestuid-and-status-in-the-request",
+        "keyword": "Scenario",
+        "line": 135,
+        "name": "User is unable to check the status of the email due to missing required api_key, requestUID and status in the request",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 40326
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 137,
+            "name": "User wants to check the status of the email",
+            "match": {
+              "location": "features/support/status_email.js:57"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 28737
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 138,
+            "name": "User sends \"GET\" request without required api_key, requestUID and status",
+            "match": {
+              "location": "features/support/status_email.js:233"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 89881981
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 139,
+            "name": "User receives a response from the /status/email endpoint",
+            "match": {
+              "location": "features/support/status_email.js:85"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 81350008
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 140,
+            "name": "The /status/email response should be returned in a timely manner 15000ms",
+            "match": {
+              "location": "features/support/status_email.js:90"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 141016
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 141,
+            "name": "The /status/email response should have status 405 - Method not allowed",
+            "match": {
+              "location": "features/support/status_email.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 49646
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 16104
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@method=GET",
+            "line": 1
+          },
+          {
+            "name": "@endpoint=/status/email",
+            "line": 1
+          },
+          {
+            "name": "@unit",
+            "line": 134
+          },
+          {
+            "name": "@negative",
+            "line": 134
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "get-an-overview-of-sent-emails-statuses",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Get an overview of sent emails statuses",
+    "tags": [
+      {
+        "name": "@method=GET",
+        "line": 1
+      },
+      {
+        "name": "@endpoint=/status/email",
+        "line": 1
+      }
+    ],
+    "uri": "features/status_email.feature"
+  }
+]
