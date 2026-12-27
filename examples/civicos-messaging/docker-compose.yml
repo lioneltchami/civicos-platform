@@ -1,0 +1,49 @@
+services:
+  web:
+    depends_on: !override
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      GOVSTACK_CANDIDATE_ID: civicos-messaging-testing
+      GOVSTACK_CANDIDATE_BUILDING_BLOCK: messaging
+      GOVSTACK_TEST_TARGET: ${GOVSTACK_TEST_TARGET:-local}
+      GOVSTACK_REQUIRE_MESSAGING_AUTH: "False"
+      CELERY_TASK_ALWAYS_EAGER: "False"
+      CLAMAV_HOST: ""
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,host.docker.internal"
+
+  messaging-worker:
+    build:
+      context: .
+      target: development
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DATABASE_URL: postgres://civicos:civicos@db:5432/civicos
+      REDIS_URL: redis://redis:6379/0
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+      CELERY_TASK_ALWAYS_EAGER: "False"
+      GOVSTACK_REQUIRE_MESSAGING_AUTH: "False"
+      GOVSTACK_TEST_TARGET: ${GOVSTACK_TEST_TARGET:-local}
+    command: celery -A config.celery worker -Q default,celery --loglevel=info --concurrency=2
+
+  messaging-adapter:
+    image: caddy:2.8-alpine
+    restart: "no"
+    depends_on:
+      - web
+    ports:
+      - "127.0.0.1:${GOVSTACK_TEST_PORT:-3333}:3333"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./examples/civicos-messaging/Caddyfile:/etc/caddy/Caddyfile:ro

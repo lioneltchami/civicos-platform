@@ -93,6 +93,9 @@ PY
     civicos-consent-testing)
       services="db redis web consent-adapter"
       ;;
+    civicos-messaging-testing)
+      services="db redis web messaging-worker messaging-adapter"
+      ;;
     civicos-payments-testing|civicos-scheduler-testing)
       services="db redis web"
       ;;
@@ -115,6 +118,9 @@ PY
     civicos-consent-testing)
       seed_command="seed_govstack_consent_candidate"
       ;;
+    civicos-messaging-testing)
+      seed_command="seed_govstack_messaging_candidate"
+      ;;
   esac
   if [[ -n "${GOVSTACK_CANDIDATE_SEED_COMMAND:-}" && "${GOVSTACK_CANDIDATE_SEED_COMMAND}" != "$seed_command" ]]; then
     echo "Refusing unallowlisted GOVSTACK_CANDIDATE_SEED_COMMAND for $candidate_id." >&2
@@ -132,7 +138,7 @@ PY
     up -d --build $services
 
   local attempt
-  for attempt in $(seq 1 90); do
+  for attempt in $(seq 1 180); do
     if curl --fail --silent --show-error "http://127.0.0.1:$health_port/health/" >/dev/null; then
       if [[ -n "$seed_command" ]]; then
         docker compose \

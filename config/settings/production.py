@@ -443,6 +443,16 @@ GOVSTACK_REQUIRE_PLATFORM_TENANT_ID = env.bool("GOVSTACK_REQUIRE_PLATFORM_TENANT
 GOVSTACK_REQUIRE_CONSENT_AUTH = env.bool("GOVSTACK_REQUIRE_CONSENT_AUTH", default=True)
 
 # ---------------------------------------------------------------------------
+# GOVSTACK_REQUIRE_MESSAGING_AUTH
+# ---------------------------------------------------------------------------
+# Production requires a configured Messaging api_key. The official bb-messaging
+# Cucumber suite sends an api_key header on every successful call and expects
+# HTTP 405 when that header is absent. Harness overlays set
+# GOVSTACK_REQUIRE_MESSAGING_AUTH=False so any present key is accepted.
+GOVSTACK_REQUIRE_MESSAGING_AUTH = env.bool("GOVSTACK_REQUIRE_MESSAGING_AUTH", default=True)
+GOVSTACK_MESSAGING_API_KEYS = env("GOVSTACK_MESSAGING_API_KEYS", default="")
+
+# ---------------------------------------------------------------------------
 # Document Management BB — ClamAV enforcement
 # ---------------------------------------------------------------------------
 

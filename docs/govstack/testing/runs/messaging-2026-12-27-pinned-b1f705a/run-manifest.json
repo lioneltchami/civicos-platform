@@ -1,0 +1,14 @@
+{
+  "building_block": "Messaging",
+  "official_repository": "GovStackWorkingGroup/bb-messaging",
+  "official_revision": "b1f705a06c227f3757725b26e565ad6b791560f3",
+  "execution_scope": "local-only",
+  "command": "npx cucumber-js --format json --format summary",
+  "result": "passed",
+  "feature_summary": "4 passed, 0 failed",
+  "scenario_summary": "33 passed, 0 failed",
+  "step_summary": "243 passed, 0 failed",
+  "adapter_endpoint": "http://127.0.0.1:3333",
+  "harness_exit_code": 0,
+  "interpretation": "Pinned official suite executed locally through the constrained inbound Messaging adapter; this is not a testing-site submission or certification claim."
+}

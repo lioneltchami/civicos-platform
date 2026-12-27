@@ -1,0 +1,20 @@
+:3333 {
+    # The official bb-messaging Cucumber helpers hardcode
+    # http://localhost:3333/ and call /send, /status and /callback at the
+    # candidate root. CivicOS mounts the same GovStack surface under
+    # /api/v1/messaging/. This local-only adaptor adds that prefix.
+
+    handle /healthcheck {
+        rewrite * /health/
+        reverse_proxy host.docker.internal:18000
+    }
+
+    handle {
+        rewrite * /api/v1/messaging{uri}
+        reverse_proxy host.docker.internal:18000 {
+            # WSGI drops underscore headers. The official suite sends api_key.
+            header_up Api-Key {http.request.header.api_key}
+            header_up X-Api-Key {http.request.header.api_key}
+        }
+    }
+}

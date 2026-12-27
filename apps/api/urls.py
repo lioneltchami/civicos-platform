@@ -83,6 +83,8 @@ urlpatterns = [
     # Document Management BB — DRF REST API (spec §18, Wave 8)
     path("documents/", include("apps.api.documents.urls")),
     path("notifications/", include("apps.api.notifications.urls")),
+    # GovStack Messaging BB — /send/, /status/, /callback/ email namespaces
+    path("messaging/", include("apps.messaging.govstack_urls")),
     path("portal/", include("apps.api.portal.urls")),
     path("volunteers/", include("apps.api.volunteers.urls", namespace="volunteers")),
     path("workflows/", include("apps.api.workflows.urls")),

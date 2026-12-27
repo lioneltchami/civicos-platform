@@ -7,6 +7,7 @@ These packages prepare **local, disposable candidates** for the GovStack API-sui
 | Package | CivicOS area | Pinned official source | Local harness port |
 |---|---|---|---:|
 | `civicos-consent` | Consent | `bb-consent@7af4b62a1c0b0d7073d42b37c71b0f08bea63dda` | 8888 |
+| `civicos-messaging` | Messaging | `bb-messaging@b1f705a06c227f3757725b26e565ad6b791560f3` | 3333 |
 | `civicos-payments` | Payments | `bb-payments@4b63a6b5efbb20123c442e0b09fb44ec2d7e6b6a` | 3333 |
 | `civicos-scheduler` | Scheduler through Appointments | `bb-scheduler@d425be5cc0d6c606f351e5bf89be6d5c6c83c468` | 3333 |
 | `civicos-file-management` | File Management through Documents | `bb-file-management@cf50bf4952491bd1ede775aa3c90a228319c3977` | 3003 |

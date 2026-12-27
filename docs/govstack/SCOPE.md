@@ -15,7 +15,7 @@ CivicOS maintains **local implementation evidence** for four GovStack-oriented a
 
 ## Local modules that are not current GovStack Building Block claims
 
-Messaging/Notifications, Workflow and CMS/Wagtail are CivicOS application modules. They must not be presented as GovStack Messaging, Workflow or CMS conformance unless a separate authority comparison, mapping, implementation and official-run workstream is completed.
+Messaging now has a GovStack email API implementation, local candidate adaptor, and a pinned official-suite run recorded under `docs/govstack/testing/runs/`. Workflow and CMS/Wagtail remain CivicOS application modules. They must not be presented as GovStack Workflow or CMS conformance unless a separate authority comparison, mapping, implementation and official-run workstream is completed.
 
 ## Official catalog work not done yet
 
