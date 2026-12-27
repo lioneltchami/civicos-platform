@@ -20,6 +20,7 @@ Wave 1 models registered here:
 from django import forms
 from django.contrib import admin
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone as django_timezone
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
@@ -573,17 +574,6 @@ class StaffProfileAdmin(admin.ModelAdmin):
     # Do NOT add search_fields for user__email — that would expose PII in search.
     ordering = ("user_id",)
     autocomplete_fields = ("location",)
-    # DEBT (HIGH — must fix before multi-tenant deployment):
-    # filter_horizontal for appointment_types has no org-scoping. Any is_staff
-    # admin can open StaffProfile records from their own org (get_queryset scopes
-    # the list) but the filter_horizontal widget's autocomplete endpoint is not
-    # scoped — it will enumerate AppointmentTypes from ALL organisations.
-    #
-    # Fix: override formfield_for_manytomany() to filter the AppointmentType
-    # queryset by location__organization of the StaffProfile being edited.
-    # This requires the Wave 3 fine-grained permission matrix to be in place.
-    #
-    # See CODEBASE_HANDOFF_FOR_AI.md §Known Technical Debt.
     filter_horizontal = ("appointment_types",)
     readonly_fields = ("created_at", "updated_at")
     fieldsets = (
@@ -639,8 +629,7 @@ class StaffProfileAdmin(admin.ModelAdmin):
         H-7 security fix: scope queryset to the acting admin's own organization.
 
         Without this, any is_staff admin can open StaffProfile records from
-        any organization and reassign appointment types via filter_horizontal —
-        a confirmed cross-org data exposure vulnerability (see TODO above).
+        any organization and reassign appointment types via filter_horizontal.
 
         Superusers retain unrestricted access. Non-superuser admins see only
         profiles whose primary location belongs to their own organization.
@@ -656,6 +645,38 @@ class StaffProfileAdmin(admin.ModelAdmin):
         except AttributeError:
             # Admin user has no staff_profile, or location is None — show nothing.
             return qs.none()
+
+    def _admin_organization(self, request) -> Organization | None:  # noqa: ANN001
+        """Return the acting admin's organization, or None for superusers / unknown admins."""
+        if request.user.is_superuser:
+            return None
+        try:
+            return request.user.staff_profile.location.organization
+        except AttributeError:
+            return None
+
+    def formfield_for_manytomany(self, db_field, request, **kwargs):  # noqa: ANN001, ANN003, ANN201
+        """
+        Scope the appointment_types picker to the acting admin's organization.
+
+        AppointmentType has no organization FK. A type is treated as belonging
+        to an organization when it is assigned to that org's staff or used by
+        slots at that org's locations. Unassigned catalogue types remain
+        visible so they can be granted for the first time. Types associated
+        only with another organization are hidden. Superusers keep the
+        unrestricted queryset; admins without a staff location see nothing.
+        """
+        if db_field.name == "appointment_types":
+            admin_org = self._admin_organization(request)
+            if not request.user.is_superuser and admin_org is None:
+                kwargs["queryset"] = AppointmentType.objects.none()
+            elif admin_org is not None:
+                kwargs["queryset"] = AppointmentType.objects.filter(
+                    Q(staff_members__location__organization=admin_org)
+                    | Q(slots__location__organization=admin_org)
+                    | (Q(staff_members__isnull=True) & Q(slots__isnull=True))
+                ).distinct()
+        return super().formfield_for_manytomany(db_field, request, **kwargs)
 
     @admin.display(description=_("User ID"))
     def user_id_display(self, obj: StaffProfile) -> str:

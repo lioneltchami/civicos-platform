@@ -57,6 +57,7 @@ from apps.appointments.services.govstack_alert_schedule import alert_schedule_cr
 from apps.appointments.services.govstack_event import event_create
 from apps.appointments.services.govstack_message import message_create
 from apps.appointments.tasks import _is_safe_outbound_url, dispatch_alert_schedule
+from apps.appointments.tests.future_dates import future_datetime, future_iso, future_slot
 from apps.payments.govstack_models import GovStackRegisteredBB
 
 # ---------------------------------------------------------------------------
@@ -70,8 +71,8 @@ DELETE_URL = "/govstack/scheduler/alert_schedule"
 
 _AUTH = {"requestor_id": "test-bb", "request_token": "test-token"}
 
-_FUTURE_DT = "2027-06-01T09:00:00Z"
-_FUTURE_DT_2 = "2027-06-02T09:00:00Z"
+_FUTURE_DT = future_iso(days=90)
+_FUTURE_DT_2 = future_iso(days=91)
 _PAST_DT = "2020-01-01T09:00:00Z"
 
 
@@ -121,7 +122,7 @@ def _create_event_slot(host_entity_id="", **kwargs):
     slots = event_create(
         name=kwargs.get("name", "Test Event"),
         host_entity_id=host_entity_id,
-        slots=[kwargs.get("slot", {"from": "2027-05-01T09:00:00Z", "to": "2027-05-01T10:00:00Z"})],
+        slots=[kwargs.get("slot", future_slot(days=80))],
         venue=venue,
     )
     return slots[0]
@@ -194,8 +195,8 @@ def _create_full_slot(
             alert_preference=resource_alert_preference,
             alert_url=resource_alert_url,
         )
-    start_dt = parse_datetime("2027-05-10T09:00:00Z")
-    end_dt = parse_datetime("2027-05-10T10:00:00Z")
+    start_dt = future_datetime(days=85)
+    end_dt = future_datetime(days=85, hour=10)
     slot = Slot.objects.create(
         appointment_type=appt_type,
         staff=staff,
@@ -393,7 +394,7 @@ class AlertScheduleNewTests(AlertScheduleBaseTestCase):
             "alert_schedule_details": {
                 "event_id": str(slot.pk),
                 "message_id": str(msg.pk),
-                "alert_datetime": "2027-06-01T09:00:00",  # no tz offset
+                "alert_datetime": future_iso(days=90, zulu=False),  # no tz offset
             }
         }
         resp = self._post(qry)
@@ -645,12 +646,12 @@ class AlertScheduleListDetailsTests(AlertScheduleBaseTestCase):
         the filter is doing anything.
         """
         in_range, _ = self._create_alert_schedule(alert_datetime=_FUTURE_DT)
-        out_of_range, _ = self._create_alert_schedule(alert_datetime="2027-12-25T00:00:00Z")
+        out_of_range, _ = self._create_alert_schedule(alert_datetime=future_iso(days=200, hour=0))
         resp = self._get(
             {
                 "alert_schedule_filter": {
-                    "from": "2027-05-01T00:00:00Z",
-                    "to": "2027-06-15T00:00:00Z",
+                    "from": future_iso(days=60, hour=0),
+                    "to": future_iso(days=120, hour=0),
                 }
             }
         )

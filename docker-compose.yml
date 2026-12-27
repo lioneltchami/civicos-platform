@@ -175,7 +175,8 @@ services:
     # volunteers queue: shift reminders, expiry checks, impact snapshots (Wave 2+)
     # documents queue: scan_document() (Layer 8 ClamAV scan) runs here — this
     # is the worker process that needs CLAMAV_HOST/CLAMAV_PORT above.
-    command: celery -A config.celery worker -Q webhooks,default,volunteers,documents --loglevel=info --concurrency=4
+    # payments / reports / appointments: remaining CELERY_TASK_ROUTES queues.
+    command: celery -A config.celery worker -Q webhooks,default,volunteers,documents,payments,reports,appointments --loglevel=info --concurrency=4
 
   # ---------------------------------------------------------------------------
   # Celery worker — receipts queue (slow batch tasks: annual run, PDF/email)

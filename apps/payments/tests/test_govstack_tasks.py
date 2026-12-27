@@ -59,6 +59,7 @@ Harness dispatch identifiers (G1, G9):
 from __future__ import annotations
 
 import json
+import socket
 from decimal import Decimal
 from unittest.mock import MagicMock, patch
 
@@ -85,6 +86,22 @@ from apps.payments.govstack_tasks import (
 # ---------------------------------------------------------------------------
 # URL constants (harness endpoints used by G1, G9 dispatch tests)
 # ---------------------------------------------------------------------------
+
+# example.com is resolved by real DNS in _is_safe_callback_url(). Some
+# environments map it to a private/benchmark address (e.g. 198.18.0.0/15),
+# which the SSRF guard correctly rejects. Pin a public address in tests that
+# need a safe callback host so they do not depend on resolver behaviour.
+_REAL_GETADDRINFO = socket.getaddrinfo
+_PUBLIC_EXAMPLE_ADDRINFO = [
+    (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 0)),
+]
+
+
+def _getaddrinfo_example_com_is_public(host, *args, **kwargs):
+    if host == "example.com":
+        return _PUBLIC_EXAMPLE_ADDRINFO
+    return _REAL_GETADDRINFO(host, *args, **kwargs)
+
 
 BULK_PAYMENT_URL = "/govstack/payments/bulk-payment"
 PREPAY_VALIDATION_URL = "/govstack/payments/prepayment-validation"
@@ -193,6 +210,12 @@ class GovStackCeleryTasksTest(TestCase):
 
     def setUp(self):
         self.client = APIClient()
+        dns_patcher = patch(
+            "apps.payments.govstack_tasks.socket.getaddrinfo",
+            side_effect=_getaddrinfo_example_com_is_public,
+        )
+        dns_patcher.start()
+        self.addCleanup(dns_patcher.stop)
 
     # ------------------------------------------------------------------
     # Model-level helpers
@@ -903,6 +926,14 @@ class GovStackCeleryTasksTest(TestCase):
 
 class GovStackCallbackSSRFGuardTest(TestCase):
     """G17–G20: SSRF guard on the async callback dispatch path."""  # noqa: RUF002
+
+    def setUp(self):
+        dns_patcher = patch(
+            "apps.payments.govstack_tasks.socket.getaddrinfo",
+            side_effect=_getaddrinfo_example_com_is_public,
+        )
+        dns_patcher.start()
+        self.addCleanup(dns_patcher.stop)
 
     # ------------------------------------------------------------------
     # G17 — _is_safe_callback_url unit-level behaviour

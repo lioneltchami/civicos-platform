@@ -28,6 +28,7 @@ from apps.appointments.models import (
 from apps.appointments.services.govstack_alert_schedule import alert_schedule_create
 from apps.appointments.services.govstack_event import event_create
 from apps.appointments.services.govstack_message import message_create
+from apps.appointments.tests.future_dates import future_iso, future_slot
 from apps.payments.govstack_models import GovStackRegisteredBB
 
 # ---------------------------------------------------------------------------
@@ -253,12 +254,12 @@ class MessageDeleteTests(MessageBaseTestCase):
         msg = _create_message()
         slots = event_create(
             name="Test Event",
-            slots=[{"from": "2027-01-01T09:00:00Z", "to": "2027-01-01T10:00:00Z"}],
+            slots=[future_slot(days=40)],
         )
         alert_schedule_create(
             event_id=str(slots[0].pk),
             message_id=str(msg.pk),
-            alert_datetime="2026-12-01T09:00:00Z",
+            alert_datetime=future_iso(days=30),
         )
         resp = self._delete(message_id=str(msg.pk))
         self.assertEqual(resp.status_code, 400)
@@ -270,12 +271,12 @@ class MessageDeleteTests(MessageBaseTestCase):
         msg = _create_message()
         slots = event_create(
             name="Test Event 2",
-            slots=[{"from": "2027-01-02T09:00:00Z", "to": "2027-01-02T10:00:00Z"}],
+            slots=[future_slot(days=41)],
         )
         alert_schedule = alert_schedule_create(
             event_id=str(slots[0].pk),
             message_id=str(msg.pk),
-            alert_datetime="2026-12-02T09:00:00Z",
+            alert_datetime=future_iso(days=31),
         )
         GovStackAlertSchedule.objects.filter(pk=alert_schedule.pk).delete()
         resp = self._delete(message_id=str(msg.pk))

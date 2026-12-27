@@ -1,5 +1,5 @@
 # Core framework
-Django==5.2.17
+Django==5.2.20
 wagtail==7.4.3
 
 # Database
@@ -21,13 +21,13 @@ argon2-cffi==23.*
 django-csp==3.8.*
 cryptography==50.0.0
 cffi==2.0.0
-sqlparse==0.6.0
+sqlparse==0.6.1
 django-ratelimit==4.*
 django-ipware==7.*
 
 # File storage
 django-storages[s3]==1.14.*
-Pillow==12.3.0
+Pillow==13.0.0
 
 # Documents BB — upload security pipeline (Layers 5/5b/8 in apps/documents/services/upload.py)
 pyClamd==0.4.*        # ClamAV daemon scanning via scan_stream() (apps/documents/tasks.py)
@@ -46,7 +46,7 @@ django-celery-results==2.5.*
 
 # Static files
 whitenoise[brotli]==6.*
-Brotli==1.2.0
+Brotli==1.2.1
 
 # Export
 openpyxl==3.1.*
