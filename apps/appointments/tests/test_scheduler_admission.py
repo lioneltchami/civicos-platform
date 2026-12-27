@@ -15,6 +15,7 @@ from apps.appointments.models import (
 from apps.appointments.services import scheduler_runtime
 from apps.appointments.services.govstack_alert_schedule import alert_schedule_create
 from apps.appointments.tasks import dispatch_alert_schedule
+from apps.appointments.tests.future_dates import future_iso
 from apps.appointments.tests.test_govstack_alert_schedule import _create_full_slot, _create_message
 
 
@@ -31,7 +32,7 @@ class SchedulerAdmissionTransactionTests(TransactionTestCase):
             event_id=str(self.slot.pk),
             message_id=self.message.pk,
             target_category="resource",
-            alert_datetime="2027-06-01T09:00:00Z",
+            alert_datetime=future_iso(days=90),
         )
         self.recipients = [("staff", str(self.staff.pk))]
 

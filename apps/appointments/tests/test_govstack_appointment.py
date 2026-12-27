@@ -49,6 +49,7 @@ from apps.appointments.services.govstack_appointment import (
     appointment_modify,
 )
 from apps.appointments.services.govstack_event import event_create
+from apps.appointments.tests.future_dates import future_iso, future_slot
 from apps.payments.govstack_models import GovStackRegisteredBB
 
 # ---------------------------------------------------------------------------
@@ -64,9 +65,9 @@ _AUTH = {"requestor_id": "test-bb", "request_token": "test-token"}
 
 # Slot datetimes used across tests — far enough in the future to clear any
 # reschedule_notice_hours / booking_frequency_days policy windows.
-_SLOT_1 = {"from": "2027-03-01T09:00:00Z", "to": "2027-03-01T10:00:00Z"}
-_SLOT_2 = {"from": "2027-03-02T09:00:00Z", "to": "2027-03-02T10:00:00Z"}
-_SLOT_3 = {"from": "2027-03-03T09:00:00Z", "to": "2027-03-03T10:00:00Z"}
+_SLOT_1 = future_slot(days=60)
+_SLOT_2 = future_slot(days=61)
+_SLOT_3 = future_slot(days=62)
 
 
 # ---------------------------------------------------------------------------
@@ -133,14 +134,18 @@ def _create_native_slot(
     capacity=1,
     requires_staff_confirmation=True,
     status="available",
-    start="2027-04-01T09:00:00Z",
-    end="2027-04-01T10:00:00Z",
+    start=None,
+    end=None,
 ):
     """
     Factory: create a native CivicOS AppointmentType + Slot directly
     (bypassing the GovStack Event service), for tests that need to control
     AppointmentType.mode directly (e.g. AP49's "hybrid" mode test).
     """
+    if start is None:
+        start = future_iso(days=70)
+    if end is None:
+        end = future_iso(days=70, hour=10)
     User = get_user_model()  # noqa: N806
     user, _ = User.objects.get_or_create(
         email="ap-native-staff@civicos.internal",
@@ -877,7 +882,7 @@ class AppointmentListDetailsTests(AppointmentBaseTestCase):
         """AP41: appointment_filter.from/to date-range filters correctly."""
         far_slots = _create_event(
             name="Far Event",
-            slots=[{"from": "2028-01-01T09:00:00Z", "to": "2028-01-01T10:00:00Z"}],
+            slots=[future_slot(days=400)],
         )
         far_bookings = appointment_create(
             event_ids=[str(far_slots[0].pk)],
@@ -886,8 +891,8 @@ class AppointmentListDetailsTests(AppointmentBaseTestCase):
         )
         qry = {
             "appointment_filter": {
-                "from": "2026-12-01T00:00:00Z",
-                "to": "2027-06-01T00:00:00Z",
+                "from": future_iso(days=30, hour=0),
+                "to": future_iso(days=120, hour=0),
             }
         }
         resp = self._get(qry)

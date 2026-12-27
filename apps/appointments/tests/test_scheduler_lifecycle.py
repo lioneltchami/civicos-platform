@@ -13,6 +13,7 @@ from apps.appointments.services.govstack_alert_schedule import (
     alert_schedule_delete,
     alert_schedule_modify,
 )
+from apps.appointments.tests.future_dates import future_iso
 from apps.appointments.tests.test_govstack_alert_schedule import _create_full_slot, _create_message
 
 
@@ -29,7 +30,7 @@ class SchedulerLifecycleTransactionTests(TransactionTestCase):
             event_id=str(slot.pk),
             message_id=message.pk,
             target_category="resource",
-            alert_datetime="2027-06-01T09:00:00Z",
+            alert_datetime=future_iso(days=90),
         )
         recipients = [("staff", str(staff.pk))]
         admitted = scheduler_runtime.admit_schedule_generation(
@@ -95,7 +96,7 @@ class SchedulerLifecycleTransactionTests(TransactionTestCase):
             event_id=str(slot.pk),
             message_id=message.pk,
             target_category="resource",
-            alert_datetime="2027-06-02T09:00:00Z",
+            alert_datetime=future_iso(days=91),
         )
         recipients = [("staff", str(staff.pk))]
         old_generation = schedule.delivery_generation
@@ -164,7 +165,7 @@ class SchedulerLifecycleTransactionTests(TransactionTestCase):
             event_id=str(slot.pk),
             message_id=message.pk,
             target_category="resource",
-            alert_datetime="2027-06-03T09:00:00Z",
+            alert_datetime=future_iso(days=92),
         )
         schedule_id = schedule.pk
         generation = schedule.delivery_generation
@@ -207,7 +208,7 @@ class SchedulerLifecycleTransactionTests(TransactionTestCase):
             event_id=str(slot.pk),
             message_id=message.pk,
             target_category="resource",
-            alert_datetime="2027-06-04T09:00:00Z",
+            alert_datetime=future_iso(days=93),
         )
         recipients = [("staff", str(staff.pk))]
         old_generation = schedule.delivery_generation

@@ -38,6 +38,7 @@ from apps.appointments.services.govstack_affiliation import affiliation_create
 from apps.appointments.services.govstack_entity import entity_create
 from apps.appointments.services.govstack_event import event_create
 from apps.appointments.services.govstack_resource import resource_create
+from apps.appointments.tests.future_dates import future_iso
 from apps.payments.govstack_models import GovStackRegisteredBB
 
 # ---------------------------------------------------------------------------
@@ -80,8 +81,12 @@ def _create_resource(name="Test Room", category="room", **kwargs):
     )
 
 
-def _create_slot_for_resource(resource, start="2027-06-01T09:00:00Z", end="2027-06-01T10:00:00Z"):
+def _create_slot_for_resource(resource, start=None, end=None):
     """Factory: create a Slot (via event_create) and attach it to `resource`."""
+    if start is None:
+        start = future_iso(days=80)
+    if end is None:
+        end = future_iso(days=80, hour=10)
     slots = event_create(
         name="Resource Availability Test Event", slots=[{"from": start, "to": end}]
     )
@@ -477,7 +482,7 @@ class ResourceAvailabilityTests(ResourceBaseTestCase):
     def test_r31_filter_by_from_to_datetime_range(self):
         resource = _create_resource()
         in_range = _create_slot_for_resource(
-            resource, start="2027-06-15T09:00:00Z", end="2027-06-15T10:00:00Z"
+            resource, start=future_iso(days=90), end=future_iso(days=90, hour=10)
         )
         out_of_range = _create_slot_for_resource(
             resource, start="2020-01-01T09:00:00Z", end="2020-01-01T10:00:00Z"
@@ -486,8 +491,8 @@ class ResourceAvailabilityTests(ResourceBaseTestCase):
             {
                 "free_resource_filter": {
                     "resource_id": f"R-{resource.pk}",
-                    "from": "2027-01-01T00:00:00Z",
-                    "to": "2027-12-31T00:00:00Z",
+                    "from": future_iso(days=60, hour=0),
+                    "to": future_iso(days=120, hour=0),
                 }
             }
         )
@@ -501,7 +506,9 @@ class ResourceAvailabilityTests(ResourceBaseTestCase):
         self.assertEqual(resp.json()["code"], "INVALID_DATETIME")
 
     def test_r33_naive_datetime_returns_400(self):
-        resp = self._availability({"free_resource_filter": {"from": "2027-06-01T09:00:00"}})
+        resp = self._availability(
+            {"free_resource_filter": {"from": future_iso(days=90, zulu=False)}}
+        )
         self.assertEqual(resp.status_code, 400)
 
     def test_r34_no_matches_returns_empty_list(self):

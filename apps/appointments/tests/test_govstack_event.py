@@ -37,6 +37,7 @@ from apps.appointments.services.govstack_event import (
     event_list,
     event_modify,
 )
+from apps.appointments.tests.future_dates import future_datetime, future_iso, future_slot
 from apps.payments.govstack_models import GovStackRegisteredBB
 
 # ---------------------------------------------------------------------------
@@ -51,8 +52,8 @@ DELETE_URL = "/govstack/scheduler/event"
 _AUTH = {"requestor_id": "test-bb", "request_token": "test-token"}
 
 # Default slot datetimes used across tests
-_SLOT_1 = {"from": "2026-08-01T09:00:00Z", "to": "2026-08-01T10:00:00Z"}
-_SLOT_2 = {"from": "2026-08-02T09:00:00Z", "to": "2026-08-02T10:00:00Z"}
+_SLOT_1 = future_slot(days=60)
+_SLOT_2 = future_slot(days=61)
 
 
 # ---------------------------------------------------------------------------
@@ -151,8 +152,8 @@ def _create_native_appointment_type(
         is_active=True,
         is_govstack_managed=is_govstack_managed,
     )
-    start_dt = parse_datetime("2026-08-05T09:00:00Z")
-    end_dt = parse_datetime("2026-08-05T10:00:00Z")
+    start_dt = future_datetime(days=64)
+    end_dt = future_datetime(days=64, hour=10)
     slot = Slot.objects.create(
         appointment_type=appt_type,
         staff=staff,
@@ -269,7 +270,7 @@ class EventNewTests(EventBaseTestCase):
     # EV7
     def test_ev7_post_new_slot_missing_from_key_returns_400(self):
         """EV7: POST with slot missing 'from' key returns 400."""
-        bad_slot = {"to": "2026-08-01T10:00:00Z"}  # no 'from'
+        bad_slot = {"to": future_iso(days=60, hour=10)}  # no 'from'
         qry = {"details": {"name": "Bad Slot", "slots": [bad_slot], "status": "available"}}
         resp = self._post(qry)
         self.assertEqual(resp.status_code, 400)
@@ -381,13 +382,13 @@ class EventModificationsTests(EventBaseTestCase):
         """EV13 (FIX 3): PUT with flat from/to (real event_details schema) actually updates
         Slot.start_datetime/end_datetime in DB — the old slots[] shape is spec-incorrect for PUT
         and is silently dropped by the modify-only serializer now."""
-        new_from = "2026-09-15T14:00:00Z"
-        new_to = "2026-09-15T15:00:00Z"
+        new_from = future_iso(days=90, hour=14)
+        new_to = future_iso(days=90, hour=15)
         resp = self._put({"details": {"from": new_from, "to": new_to}}, event_id=self.event_id)
         self.assertEqual(resp.status_code, 200)
         self.slot.refresh_from_db()
-        self.assertEqual(self.slot.start_datetime.isoformat(), "2026-09-15T14:00:00+00:00")
-        self.assertEqual(self.slot.end_datetime.isoformat(), "2026-09-15T15:00:00+00:00")
+        self.assertEqual(self.slot.start_datetime, parse_datetime(new_from))
+        self.assertEqual(self.slot.end_datetime, parse_datetime(new_to))
         self.assertEqual(self.slot.effective_start, self.slot.start_datetime)
         self.assertEqual(self.slot.effective_end, self.slot.end_datetime)
 
@@ -756,13 +757,18 @@ class EventListDetailsTests(EventBaseTestCase):
         actual time window, distinct from the legacy deadline_from/deadline_to approximation."""
         _create_event(
             name="Early Event",
-            slots=[{"from": "2026-01-01T09:00:00Z", "to": "2026-01-01T10:00:00Z"}],
+            slots=[future_slot(days=10)],
         )
         _create_event(
             name="Mid Event",
-            slots=[{"from": "2026-06-01T09:00:00Z", "to": "2026-06-01T10:00:00Z"}],
+            slots=[future_slot(days=40)],
         )
-        qry = {"event_filter": {"from": "2026-05-01T00:00:00Z", "to": "2026-07-01T00:00:00Z"}}
+        qry = {
+            "event_filter": {
+                "from": future_iso(days=30, hour=0),
+                "to": future_iso(days=50, hour=0),
+            }
+        }
         resp = self._get(qry)
         self.assertEqual(resp.status_code, 200)
         names = set()
@@ -771,7 +777,7 @@ class EventListDetailsTests(EventBaseTestCase):
             names.add(s.appointment_type.name_en)
         self.assertIn("Mid Event", names)
         self.assertNotIn("Early Event", names)
-        self.assertNotIn("TestEvent", names)  # setUp's default event is Aug 2026, out of window
+        self.assertNotIn("TestEvent", names)  # setUp's default event is outside this window
 
     # EV53 (FIX 9)
     def test_ev53_native_gs_prefixed_slug_apptype_excluded_from_event_list(self):
@@ -876,7 +882,7 @@ class EventServiceTests(TestCase):
     # EV39
     def test_ev39_event_create_slot_missing_from_key_raises_value_error(self):
         """EV39: event_create with slot missing 'from' key raises ValueError."""
-        bad_slot = {"to": "2026-08-01T10:00:00Z"}
+        bad_slot = {"to": future_iso(days=60, hour=10)}
         with self.assertRaises(ValueError):
             event_create(
                 name="Bad Slot",
