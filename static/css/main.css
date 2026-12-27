@@ -246,6 +246,12 @@ a:hover   { color: var(--color-link-hover); }
   flex-shrink: 0;
 }
 
+.site-header__logo-image {
+  display: block;
+  height: 2.5rem;
+  width: auto;
+}
+
 .site-nav {
   flex: 1;
 }
@@ -492,6 +498,13 @@ textarea:focus {
   max-width: var(--container-max-width);
   margin-inline: auto;
   padding-inline: var(--container-padding);
+}
+
+.site-footer__logo {
+  display: block;
+  height: 2.5rem;
+  width: auto;
+  margin-bottom: var(--space-4);
 }
 
 .site-footer__legal {

@@ -26,13 +26,15 @@ Use this text in the tool description field:
 
 ## Software logo
 
-Use the square mark for the GovStack form upload:
+Use the modular C mark for the GovStack form upload:
 
-- Preferred upload asset: `civicos-site/public/civicos-mark-square.png`
-- SVG alternative: `civicos-site/public/civicos-mark-square.svg`
+- Preferred upload asset: `civicos-site/public/civicos-mark-512.png`
+- SVG alternative: `civicos-site/public/civicos-mark.svg`
+- Compatibility aliases: `civicos-site/public/civicos-mark-square.png` and `civicos-site/public/civicos-mark-square.svg`
 
-Do not use the full wordmark in the GovStack logo upload field. The square mark
-reads more clearly in small thumbnail contexts.
+Do not use the full wordmark in the GovStack logo upload field. The symbol
+reads more clearly in small thumbnail contexts. Use the light mark on light
+backgrounds and `civicos-mark-dark.svg` on dark backgrounds.
 
 ## Reviewer-facing evidence links
 

@@ -1,0 +1,27 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+  <link rel="icon" href="{% static 'images/favicon.ico' %}" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="{% static 'images/civicos-mark-180.png' %}">
+  <style>
+    #header .civicos-admin-logo { display: block; height: 2rem; width: auto; }
+  </style>
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name">
+    <a href="{% url 'admin:index' %}">
+      {# Django admin header background is dark (#417690). #}
+      <img
+        src="{% static 'images/civicos-wordmark-dark.svg' %}"
+        alt="CivicOS"
+        width="140"
+        height="47"
+        class="civicos-admin-logo"
+      >
+    </a>
+  </div>
+{% endblock %}
