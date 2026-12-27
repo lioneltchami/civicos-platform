@@ -1,3 +1,11 @@
+"""Fail-closed Identity and Information Mediator boundary.
+
+The official bb-consent Gherkin suite exercises only inbound Consent HTTP
+APIs. It never calls Identity or Information Mediator. Outbound transport is
+therefore out of scope for API-compliance testing and stays unimplemented
+until a deployment supplies those endpoints.
+"""
+
 from dataclasses import dataclass
 
 

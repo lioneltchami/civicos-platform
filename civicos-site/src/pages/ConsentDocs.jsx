@@ -1,15 +1,15 @@
 const SPEC_URL =
-  "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-consent/v23Q4/api/consent-openapi.yaml";
+  "https://raw.githubusercontent.com/GovStackWorkingGroup/bb-consent/7af4b62a1c0b0d7073d42b37c71b0f08bea63dda/api/consent-openapi.yaml";
 const GOVSTACK_OVERVIEW_URL =
-  "https://consent.govstack.global/con-23q4/2-description";
+  "https://consent.govstack.global/2-description";
 const GOVSTACK_FUNCTIONAL_URL =
-  "https://consent.govstack.global/con-23q4/6-functional-requirements";
+  "https://consent.govstack.global/6-functional-requirements";
 const GOVSTACK_SERVICE_APIS_URL =
-  "https://consent.govstack.global/con-23q4/8-service-apis";
+  "https://consent.govstack.global/8-service-apis";
 const GOVSTACK_TESTING_URL =
   "https://testing.govstack.global/requirements/form";
-const PUBLIC_SITE_URL = "https://civicosbb.pages.dev";
-const PUBLIC_DOCS_URL = "https://civicosbb.pages.dev/docs/consent";
+const PUBLIC_SITE_URL = "https://civicosbb.ca";
+const PUBLIC_DOCS_URL = "https://civicosbb.ca/docs/consent";
 const API_RUNTIME_URL = "https://api.civicosbb.ca";
 const API_SCHEMA_URL = "https://api.civicosbb.ca/api/v1/consent/schema/";
 const API_DOCS_URL = "https://api.civicosbb.ca/api/v1/consent/docs/";
@@ -18,7 +18,7 @@ const DJANGO_RUNTIME_NOTE =
 
 const QUICK_FACTS = [
   { label: "Building block", value: "Consent" },
-  { label: "Target spec", value: "GovStack Consent BB v23Q4" },
+  { label: "Target spec", value: "GovStack Consent BB 1.3.0 / testing label 23Q4.1" },
   { label: "API base path", value: "/api/v1/consent/" },
   { label: "Namespaces", value: "config, service, audit" },
   {
@@ -52,7 +52,7 @@ const TARGET_AND_EVIDENCE = [
   {
     title: "GovStack target contract",
     items: [
-      "The official GovStack Consent v23Q4 OpenAPI file remains the benchmark contract CivicOS is being assessed against.",
+      "The official GovStack Consent OpenAPI at bb-consent 7af4b62 remains the benchmark contract CivicOS is being assessed against. Spec 1.3.0 did not change that 32-path API, and the testing platform still labels Consent as 23Q4.1.",
       "This page does not rewrite or sanitize that target specification.",
       "Reviewers should use the official GovStack links below when they want the normative contract text itself.",
     ],
@@ -62,7 +62,7 @@ const TARGET_AND_EVIDENCE = [
     items: [
       "CivicOS mounts GovStack consent routes under /api/v1/consent/ inside the Django application runtime.",
       "The live Django runtime is publicly reachable at https://api.civicosbb.ca and exposes GovStack-facing generated schema routes at /api/v1/consent/schema/ and /api/v1/consent/docs/.",
-      "This Pages site is the public documentation surface; the backend runtime is a separate live service that reviewers can inspect directly.",
+      "This site is the public documentation surface; the backend runtime is a separate live service that reviewers can inspect directly.",
     ],
   },
 ];
@@ -158,7 +158,7 @@ const OFFICIAL_REFERENCE_LINKS = [
   {
     label: "Open official GovStack Service APIs page",
     href: GOVSTACK_SERVICE_APIS_URL,
-    desc: "Current GovStack API chapter for the v23Q4 Consent building block.",
+    desc: "Current GovStack API chapter for the Consent building block.",
   },
   {
     label: "Open GovStack functional requirements",
@@ -168,7 +168,7 @@ const OFFICIAL_REFERENCE_LINKS = [
   {
     label: "Open official GovStack OpenAPI file",
     href: SPEC_URL,
-    desc: "Raw v23Q4 OpenAPI source of record.",
+    desc: "Raw OpenAPI source of record at the pinned bb-consent 1.3.0 release commit.",
   },
   {
     label: "Open GovStack testing portal",

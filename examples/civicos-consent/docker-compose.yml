@@ -1,13 +1,17 @@
 services:
   web:
     # Consent API preparation does not upload files, so ClamAV is intentionally
-    # excluded from this candidate. The reset prevents the root development
-    # Compose dependency from pulling a platform-incompatible image.
-    depends_on: !reset null
+    # excluded. Keep db/redis health gates so migrate does not race Postgres.
+    depends_on: !override
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     environment:
       GOVSTACK_CANDIDATE_ID: civicos-consent-testing
       GOVSTACK_CANDIDATE_BUILDING_BLOCK: consent
       GOVSTACK_TEST_TARGET: ${GOVSTACK_TEST_TARGET:-local}
+      GOVSTACK_REQUIRE_CONSENT_AUTH: "False"
       CLAMAV_HOST: ""
       DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,host.docker.internal"
 
