@@ -1,0 +1,27 @@
+{
+  "building_block": "Consent",
+  "official_repository": "GovStackWorkingGroup/bb-consent",
+  "official_revision": "7af4b62a1c0b0d7073d42b37c71b0f08bea63dda",
+  "civicos_revision": "87e496254a01a5bc66fed0960a78274ce56e1fd0",
+  "execution_scope": "non-production staging stack on the CivicOS VPS (compose project civicosgs, /opt/civicosbb-govstack), reached over a temporary localhost TLS terminator",
+  "staging_stack": {
+    "compose_project": "civicosgs",
+    "path": "/opt/civicosbb-govstack",
+    "localhost_bind": "127.0.0.1:28180",
+    "intended_public_url": "https://govstack-api.civicosbb.ca",
+    "public_url_live": false,
+    "public_url_blocker": "No cloudflared origin cert (cert.pem) or Cloudflare API token on the server; DNS route for govstack-api.civicosbb.ca cannot be created yet."
+  },
+  "command": "PATH=<dir with docker-compose shim>:$PATH CONSENTBB_API_HOST=localhost:8888 CONSENTBB_API_PATH= bash test/gherkin/test_entrypoint.sh",
+  "transport": "https://localhost:8888 (self-signed, verification disabled by the suite) -> 127.0.0.1:28180 staging nginx, which rewrites /config, /service, /audit to /api/v1/consent/...",
+  "run_at": "2026-12-27T16:52Z (10:52 America/Resolute, UTC-6)",
+  "result": "passed",
+  "feature_summary": "2 passed, 0 failed",
+  "scenario_summary": "4 passed, 0 failed",
+  "step_summary": "16 passed, 0 failed",
+  "harness_exit_code": 0,
+  "testing_platform_label": "23Q4.1",
+  "published_spec": "1.3.0",
+  "openapi_version": "1.1.0-rc1",
+  "interpretation": "Pinned official suite passed against the non-production staging stack. Not a testing-site submission, official API Compliance result, or certification claim. Re-run against the public HTTPS hostname once DNS is in place."
+}

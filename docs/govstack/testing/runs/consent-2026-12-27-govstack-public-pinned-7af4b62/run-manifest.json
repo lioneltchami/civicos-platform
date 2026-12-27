@@ -1,0 +1,29 @@
+{
+  "building_block": "Consent",
+  "official_repository": "GovStackWorkingGroup/bb-consent",
+  "official_revision": "7af4b62a1c0b0d7073d42b37c71b0f08bea63dda",
+  "civicos_revision": "87e496254a01a5bc66fed0960a78274ce56e1fd0",
+  "execution_scope": "public non-production staging endpoint",
+  "endpoint": "https://govstack-api.civicosbb.ca",
+  "staging_stack": {
+    "compose_project": "civicosgs",
+    "path": "/opt/civicosbb-govstack",
+    "localhost_bind": "127.0.0.1:28180",
+    "tunnel_name": "civicosgs-staging",
+    "tunnel_id": "59dde9ed-7667-48e1-ad6e-fa8a07a12caf",
+    "systemd_unit": "cloudflared-civicosgs",
+    "dns": "CNAME govstack-api.civicosbb.ca -> 59dde9ed-7667-48e1-ad6e-fa8a07a12caf.cfargotunnel.com (proxied)"
+  },
+  "command": "CONSENTBB_API_HOST=govstack-api.civicosbb.ca CONSENTBB_API_PATH= bash test/gherkin/test_entrypoint.sh",
+  "note": "The entrypoint's dockerize readiness wait only probes localhost:8888, so a temporary localhost listener satisfied that wait. The suite itself called https://govstack-api.civicosbb.ca over public HTTPS.",
+  "run_at": "2026-12-27T17:28Z (11:28 America/Resolute, UTC-6)",
+  "result": "passed",
+  "feature_summary": "2 passed, 0 failed",
+  "scenario_summary": "4 passed, 0 failed",
+  "step_summary": "16 passed, 0 failed",
+  "harness_exit_code": 0,
+  "testing_platform_label": "23Q4.1",
+  "published_spec": "1.3.0",
+  "openapi_version": "1.1.0-rc1",
+  "interpretation": "Pinned official suite passed against the public non-production staging URL. Not a testing-site submission, official API Compliance result, or certification claim."
+}
